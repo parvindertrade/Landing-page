@@ -27,114 +27,7 @@ body {
   text-align: center;
 }
 
-/* INSTAGRAM FIRST SCREEN */
-
-#browserScreen {
-  display: none;
-  min-height: 100vh;
-  align-items: center;
-  justify-content: center;
-  padding: 22px;
-}
-
-.browser-card {
-  width: 100%;
-  max-width: 400px;
-  padding: 30px 20px;
-  border-radius: 22px;
-  background: rgba(255,255,255,.07);
-  border: 1px solid rgba(255,255,255,.14);
-  text-align: center;
-  box-shadow: 0 10px 35px rgba(0,0,0,.35);
-}
-
-.browser-card h1 {
-  font-size: 31px;
-  margin: 0 0 10px;
-  text-shadow: 0 0 15px #a36aff;
-}
-
-.browser-card p {
-  color: #d8cdea;
-  margin: 10px 0 25px;
-}
-
-/* TIMER + BUTTON SIDE BY SIDE */
-
-.entry-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  margin: 12px 0;
-}
-
-.entry-btn {
-  flex: 1;
-  min-width: 0;
-  min-height: 62px;
-  border: 0;
-  border-radius: 14px;
-  padding: 12px;
-  color: white;
-  font-size: 18px;
-  font-weight: bold;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  animation: dance 1.8s ease-in-out infinite;
-}
-
-.entry-join {
-  background: linear-gradient(110deg, #087de1, #5145d8);
-  box-shadow: 0 0 16px rgba(70,100,255,.4);
-}
-
-.entry-chat {
-  width: 100%;
-  background: linear-gradient(110deg, #08a957, #00c878);
-  box-shadow: 0 0 16px rgba(0,220,120,.3);
-}
-
-.timer-small {
-  flex-shrink: 0;
-  width: 53px;
-  height: 53px;
-  border-radius: 12px;
-  background: rgba(255,255,255,.12);
-  border: 1px solid rgba(255,255,255,.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #7cffb1;
-  font-size: 23px;
-  font-weight: bold;
-}
-
-.help {
-  display: none;
-  margin-top: 20px;
-  padding: 15px;
-  border-radius: 13px;
-  background: rgba(255,255,255,.1);
-  color: #eee;
-  font-size: 14px;
-  line-height: 1.7;
-  text-align: left;
-}
-
-.help strong { color: #7cffb1; }
-
-@keyframes dance {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
-}
-
-/* MAIN WEBSITE */
-
-#mainWebsite { display: none; }
+/* BOTH PAGE DESIGN */
 
 .profile-img {
   width: 145px;
@@ -144,6 +37,7 @@ body {
   border: 4px solid #986aff;
   box-shadow: 0 0 22px rgba(152,106,255,.55);
   margin: 15px auto 20px;
+  display: block;
 }
 
 .main-title {
@@ -159,20 +53,24 @@ body {
   font-size: 16px;
 }
 
-/* MAIN BUTTONS WITH SIDE TIMER */
+/* BUTTONS */
 
+.entry-row,
 .main-action-row {
   display: flex;
   align-items: center;
   gap: 10px;
   margin: 15px 0;
+  width: 100%;
 }
 
+.entry-btn,
 .main-btn {
   flex: 1;
   min-width: 0;
   min-height: 58px;
   padding: 13px 9px;
+  border: 0;
   border-radius: 13px;
   color: white;
   text-decoration: none;
@@ -182,10 +80,12 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
+  cursor: pointer;
   animation: dance 2s ease-in-out infinite;
 }
 
-.join-btn {
+.join-btn,
+.entry-join {
   background: linear-gradient(110deg, #087de1, #1761d4);
   box-shadow: 0 0 16px rgba(0,132,255,.35);
 }
@@ -198,7 +98,8 @@ body {
   animation-delay: .25s;
 }
 
-.chat-btn {
+.chat-btn,
+.entry-chat {
   width: 100%;
   background: linear-gradient(110deg, #08a957, #00c878);
   box-shadow: 0 0 16px rgba(0,220,120,.3);
@@ -206,10 +107,19 @@ body {
   animation-delay: .5s;
 }
 
-.button-icon {
-  width: 23px;
-  height: 23px;
+.timer-small {
   flex-shrink: 0;
+  width: 53px;
+  height: 53px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7cffb1;
+  font-size: 23px;
+  font-weight: bold;
 }
 
 .note {
@@ -228,22 +138,63 @@ footer {
   color: #9288aa;
   font-size: 12px;
 }
+
+@keyframes dance {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* FIRST PAGE */
+
+#browserScreen {
+  display: none;
+}
+
+#browserScreen .page {
+  min-height: 100vh;
+}
+
+.help {
+  display: none;
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 13px;
+  background: rgba(255,255,255,.1);
+  color: #eee;
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.help strong { color: #7cffb1; }
+
+/* SECOND PAGE */
+
+#mainWebsite {
+  display: none;
+}
 </style>
 </head>
 
 <body>
 
-<!-- INSTAGRAM SCREEN -->
+<!-- FIRST PAGE: INSTAGRAM -->
 
 <div id="browserScreen">
-  <div class="browser-card">
+  <div class="page">
 
-    <h1>Punjabi King</h1>
-    <p>Welcome to Punjabi King</p>
+    <img src="gurpreet.jpg" class="profile-img" alt="Punjabi King">
+
+    <div class="main-title">Punjabi King</div>
+
+    <div class="subtitle">Welcome to Punjabi King</div>
+
+    <!-- JOIN NOW + 5 SECOND TIMER -->
 
     <div class="entry-row">
 
-      <button class="entry-btn entry-join" onclick="openExternalBrowser()">
+      <button class="entry-btn entry-join"
+              onclick="openExternalBrowser()">
         JOIN NOW
       </button>
 
@@ -251,7 +202,10 @@ footer {
 
     </div>
 
-    <button class="entry-btn entry-chat" onclick="openExternalBrowser()">
+    <!-- CHAT NOW -->
+
+    <button class="entry-btn entry-chat"
+            onclick="openExternalBrowser()">
       CHAT NOW
     </button>
 
@@ -265,11 +219,13 @@ footer {
       3. iPhone पर Safari या उपलब्ध ब्राउज़र चुनें।
     </div>
 
+    <footer>© Since 2019 Punjabi King</footer>
+
   </div>
 </div>
 
 
-<!-- MAIN WEBSITE -->
+<!-- SECOND PAGE: MAIN WEBSITE -->
 
 <div id="mainWebsite">
   <div class="page">
@@ -280,7 +236,7 @@ footer {
 
     <div class="subtitle">Welcome to Punjabi King</div>
 
-    <!-- FIRST BUTTON + 6 SECOND TIMER -->
+    <!-- JOIN CHANNEL + 6 SECOND TIMER -->
 
     <div class="main-action-row">
 
@@ -295,7 +251,7 @@ footer {
 
     </div>
 
-    <!-- TELEGRAM MESSAGE BUTTON -->
+    <!-- TELEGRAM MESSAGE -->
 
     <a class="main-btn message-btn"
        href="https://t.me/pb777jas"
@@ -304,7 +260,7 @@ footer {
       SEND MESSAGE NOW
     </a>
 
-    <!-- WHATSAPP BUTTON -->
+    <!-- WHATSAPP -->
 
     <a class="main-btn chat-btn"
        href="https://wa.me/12342168832"
@@ -332,10 +288,11 @@ const isInstagram = /Instagram/i.test(userAgent);
 const isAndroid = /Android/i.test(userAgent);
 const isIOS = /iPhone|iPad|iPod/i.test(userAgent);
 
+
 /* SHOW CORRECT PAGE */
 
 if (isInstagram) {
-  browserScreen.style.display = "flex";
+  browserScreen.style.display = "block";
   mainWebsite.style.display = "none";
   startFirstTimer();
 } else {
@@ -345,7 +302,7 @@ if (isInstagram) {
 }
 
 
-/* 5 SECOND TIMER */
+/* FIRST PAGE: 5 SECOND TIMER */
 
 function startFirstTimer() {
   let seconds = 5;
@@ -363,12 +320,9 @@ function startFirstTimer() {
 }
 
 
-/* EXTERNAL BROWSER */
+/* OPEN EXTERNAL BROWSER */
 
 function openExternalBrowser() {
-
-  // बटन दोबारा दबाने पर भी काम करेगा।
-
   const currentUrl = window.location.href;
 
   if (isAndroid) {
@@ -387,8 +341,6 @@ function openExternalBrowser() {
 
   } else if (isIOS) {
 
-    // Chrome उपलब्ध हो तो उसे खोलने का प्रयास।
-
     const chromeUrl = currentUrl.replace(/^https:/, "googlechromes:");
 
     window.location.href = chromeUrl;
@@ -405,7 +357,7 @@ function openExternalBrowser() {
 }
 
 
-/* 6 SECOND TIMER ON MAIN PAGE */
+/* SECOND PAGE: 6 SECOND TIMER */
 
 function startSecondTimer() {
   let seconds = 6;
@@ -426,10 +378,7 @@ function startSecondTimer() {
 /* OPEN VIP CHANNEL JOIN PAGE */
 
 function openTelegramChannel() {
-
-  // सीधे VIP Channel के Join पेज पर जाने का प्रयास।
   window.location.href = "tg://join?invite=h5ccl2T_nFcyMzll";
-
 }
 </script>
 
