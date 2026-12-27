@@ -96,7 +96,6 @@ h1 {
   width: 27px;
   height: 27px;
   flex-shrink: 0;
-  fill: white;
 }
 
 .btn span {
@@ -110,8 +109,12 @@ h1 {
 }
 
 @keyframes glow {
-  from { box-shadow: 0 5px 15px rgba(0,150,255,.25); }
-  to { box-shadow: 0 5px 25px rgba(0,180,255,.65); }
+  from {
+    box-shadow: 0 5px 15px rgba(0,150,255,.25);
+  }
+  to {
+    box-shadow: 0 5px 25px rgba(0,180,255,.65);
+  }
 }
 
 .note {
@@ -136,7 +139,8 @@ footer {
 <body>
 <div class="container">
 
-  <img src="gurpreet.jpg" class="profile"
+  <img src="gurpreet.jpg"
+       class="profile"
        alt="Punjabi King">
 
   <h1>Punjabi King</h1>
@@ -146,11 +150,14 @@ footer {
   <a class="btn telegram"
      href="https://t.me/+h5ccl2T_nFcyMzll"
      target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24">
+
+    <svg viewBox="0 0 24 24" fill="white">
       <path d="M22 2 2 9.5l7.2 2.6L12 21l4-5 4.5 3L22 2zM9.8 12.5 19 5l-7.3 9.2-.5 3.1-1.4-4.8z"/>
     </svg>
+
     <span>JOIN CHANNEL VIP</span>
-    <svg viewBox="0 0 24 24">
+
+    <svg viewBox="0 0 24 24" fill="white">
       <path d="M22 2 2 9.5l7.2 2.6L12 21l4-5 4.5 3L22 2zM9.8 12.5 19 5l-7.3 9.2-.5 3.1-1.4-4.8z"/>
     </svg>
   </a>
@@ -159,32 +166,58 @@ footer {
   <a class="btn telegram"
      href="https://t.me/pb777jas"
      target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24">
+
+    <svg viewBox="0 0 24 24" fill="white">
       <path d="M22 2 2 9.5l7.2 2.6L12 21l4-5 4.5 3L22 2zM9.8 12.5 19 5l-7.3 9.2-.5 3.1-1.4-4.8z"/>
     </svg>
+
     <span>SEND MESSAGE NOW</span>
-    <svg viewBox="0 0 24 24">
+
+    <svg viewBox="0 0 24 24" fill="white">
       <path d="M22 2 2 9.5l7.2 2.6L12 21l4-5 4.5 3L22 2zM9.8 12.5 19 5l-7.3 9.2-.5 3.1-1.4-4.8z"/>
     </svg>
   </a>
 
-  <!-- WhatsApp -->
+  <!-- Chat With Me -->
   <a class="btn whatsapp"
      href="https://wa.me/12342168832"
      target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24">
-      <path d="M20.5 3.5A11.9 11.9 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.5 4.2 1.6 6L0 24l6.3-1.7a12 12 0 0 0 5.7 1.4h.1c6.5 0 11.8-5.3 11.8-11.9 0-3.1-1.2-6-3.4-8.3zM12 21.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.7 9.7 0 0 1-1.5-5.2A9.8 9.8 0 0 1 12 2.1a9.7 9.7 0 0 1 9.8 9.8 9.8 9.8 0 0 1-9.8 9.8zm5.4-7.3c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.8-2.1-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.2 3.2c.2.2 2.2 3.4 5.4 4.8.8.3 1.4.5 1.8.6.8.3 1.5.2 2 .1.6-.1 1.8-.7 2.1-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4z"/>
+
+    <!-- Simple Message Icon -->
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="white"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+      <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5
+      8.4 8.4 0 0 1-4-.9L3 21l1.9-5.5
+      a8.4 8.4 0 0 1-.9-4
+      A8.5 8.5 0 0 1 12.5 3H13
+      a8.5 8.5 0 0 1 8 8.5z"/>
     </svg>
-    <span>CHAT ON WHATSAPP</span>
-    <svg viewBox="0 0 24 24">
-      <path d="M20.5 3.5A11.9 11.9 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.5 4.2 1.6 6L0 24l6.3-1.7a12 12 0 0 0 5.7 1.4h.1c6.5 0 11.8-5.3 11.8-11.9 0-3.1-1.2-6-3.4-8.3zM12 21.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.7 9.7 0 0 1-1.5-5.2A9.8 9.8 0 0 1 12 2.1a9.7 9.7 0 0 1 9.8 9.8 9.8 9.8 0 0 1-9.8 9.8z"/>
+
+    <span>CHAT WITH ME</span>
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="white"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+      <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5
+      8.4 8.4 0 0 1-4-.9L3 21l1.9-5.5
+      a8.4 8.4 0 0 1-.9-4
+      A8.5 8.5 0 0 1 12.5 3H13
+      a8.5 8.5 0 0 1 8 8.5z"/>
     </svg>
+
   </a>
 
   <div class="note">
     📝 <b>Important Note</b><br>
-    किसी भी जानकारी के लिए Telegram & Whatsapp पर संपर्क करें।
-    आपका स्वागत है। 🤝
+    किसी भी जानकारी के लिए Telegram Ya Green Button se  संपर्क करें।
+   
   </div>
 
   <footer>© Since 2019 Punjabi King</footer>
