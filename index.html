@@ -29,7 +29,7 @@ body {
   text-align: center;
   padding: 25px 20px;
   border-radius: 25px;
-  background: rgba(12, 23, 48, 0.92);
+  background: rgba(12,23,48,.92);
   border: 1px solid rgba(255,255,255,.12);
   box-shadow: 0 15px 45px rgba(0,0,0,.4);
 }
@@ -79,11 +79,11 @@ h1 {
 .btn:active { transform: scale(.94); }
 
 .telegram {
-  background: linear-gradient(135deg, #36bafa, #0878c9);
+  background: linear-gradient(135deg,#36bafa,#0878c9);
 }
 
 .whatsapp {
-  background: linear-gradient(135deg, #25d366, #078b48);
+  background: linear-gradient(135deg,#25d366,#078b48);
   animation-delay: .3s;
 }
 
@@ -99,7 +99,7 @@ h1 {
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
+  0%,100% { transform: translateY(0); }
   50% { transform: translateY(-5px); }
 }
 
@@ -125,13 +125,13 @@ footer {
   color: #8ca5c5;
 }
 
-/* Browser Screen */
+/* Browser Selection Screen */
 #browserScreen {
   position: fixed;
   inset: 0;
   z-index: 99999;
   background:
-    radial-gradient(circle at top, #263d70, transparent 55%),
+    radial-gradient(circle at top,#263d70,transparent 55%),
     linear-gradient(145deg,#080d20,#101b38);
   display: none;
   justify-content: center;
@@ -146,21 +146,15 @@ footer {
   padding: 28px 22px;
   border-radius: 22px;
   background: rgba(12,23,48,.96);
-  color: white;
   border: 1px solid rgba(255,255,255,.15);
   box-shadow: 0 15px 45px rgba(0,0,0,.4);
-}
-
-.browser-card h1 {
-  color: white;
-  font-size: 29px;
 }
 
 .browser-btn {
   display: block;
   width: 100%;
-  padding: 18px;
-  margin: 16px 0;
+  padding: 19px;
+  margin: 17px 0;
   border: 0;
   border-radius: 14px;
   color: white;
@@ -200,7 +194,7 @@ footer {
 
 <body>
 
-<!-- Browser Selection -->
+<!-- ONLY TWO BROWSER BUTTONS -->
 <div id="browserScreen">
   <div class="browser-card">
 
@@ -208,11 +202,13 @@ footer {
     <p>Choose Your Browser</p>
 
     <button class="browser-btn chrome-btn"
+      id="chromeButton"
       onclick="openChrome()">
       🌐 OPEN IN CHROME
     </button>
 
     <button class="browser-btn safari-btn"
+      id="safariButton"
       onclick="showSafariHelp()">
       🧭 OPEN IN SAFARI
     </button>
@@ -221,17 +217,17 @@ footer {
       <b>Open in Safari</b><br>
       1. Instagram के ऊपर तीन डॉट (⋯) दबाएँ।<br>
       2. Open in Browser चुनें।<br>
-      3. आपका Punjabi King पेज Safari में खुल जाएगा।
+      3. आपका पेज Safari में खुलेगा।
     </div>
 
     <p class="small-text">
-      Open this page in your preferred browser to continue.
+      Choose your browser to continue.
     </p>
 
   </div>
 </div>
 
-<!-- Main Website -->
+<!-- MAIN WEBSITE -->
 <div class="container" id="mainWebsite">
 
   <img src="gurpreet.jpg" class="profile" alt="Punjabi King">
@@ -242,10 +238,13 @@ footer {
   <a class="btn telegram"
      href="https://t.me/+h5ccl2T_nFcyMzll"
      target="_blank" rel="noopener">
+
     <svg viewBox="0 0 24 24" fill="white">
       <path d="M22 2 2 9.5l7.2 2.6L12 21l4-5 4.5 3L22 2zM9.8 12.5 19 5l-7.3 9.2-.5 3.1-1.4-4.8z"/>
     </svg>
+
     <span>JOIN CHANNEL VIP</span>
+
     <svg viewBox="0 0 24 24" fill="white">
       <path d="M22 2 2 9.5l7.2 2.6L12 21l4-5 4.5 3L22 2zM9.8 12.5 19 5l-7.3 9.2-.5 3.1-1.4-4.8z"/>
     </svg>
@@ -254,10 +253,13 @@ footer {
   <a class="btn telegram"
      href="https://t.me/pb777jas"
      target="_blank" rel="noopener">
+
     <svg viewBox="0 0 24 24" fill="white">
       <path d="M22 2 2 9.5l7.2 2.6L12 21l4-5 4.5 3L22 2zM9.8 12.5 19 5l-7.3 9.2-.5 3.1-1.4-4.8z"/>
     </svg>
+
     <span>SEND MESSAGE NOW</span>
+
     <svg viewBox="0 0 24 24" fill="white">
       <path d="M22 2 2 9.5l7.2 2.6L12 21l4-5 4.5 3L22 2zM9.8 12.5 19 5l-7.3 9.2-.5 3.1-1.4-4.8z"/>
     </svg>
@@ -292,8 +294,8 @@ footer {
 
   <div class="note">
     📝 <b>Important Note</b><br>
-    किसी भी जानकारी के लिए Telegram पर संपर्क करें।
-    आपका स्वागत है। 🤝
+    किसी भी जानकारी के लिए Telegram Ya Green Button se संपर्क करें।
+    
   </div>
 
   <footer>© Since 2019 Punjabi King</footer>
@@ -313,26 +315,22 @@ if (isInstagram) {
   browserScreen.style.display = "flex";
   mainWebsite.style.display = "none";
 
-  if (isIOS) {
-    document.querySelector(".safari-btn").style.display = "block";
-    document.querySelector(".chrome-btn").style.display = "none";
-  } else if (isAndroid) {
-    document.querySelector(".chrome-btn").style.display = "block";
-    document.querySelector(".safari-btn").style.display = "none";
+  if (isAndroid) {
+    document.getElementById("safariButton").style.display = "none";
+  } else if (isIOS) {
+    document.getElementById("chromeButton").style.display = "none";
   }
 }
 
 function openChrome() {
   if (!isAndroid) return;
 
-  const currentUrl = window.location.href;
-  const cleanUrl = currentUrl.replace(/^https?:\/\//, "");
+  const url = window.location.href;
+  const cleanUrl = url.replace(/^https?:\/\//, "");
 
-  const intentUrl =
+  window.location.href =
     "intent://" + cleanUrl +
     "#Intent;scheme=https;package=com.android.chrome;end";
-
-  window.location.href = intentUrl;
 }
 
 function showSafariHelp() {
