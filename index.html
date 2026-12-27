@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,14 +7,21 @@
 <title>Punjabi King</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   min-height: 100vh;
   font-family: Arial, sans-serif;
   color: white;
-  background: radial-gradient(circle at top, #30204c, #160b25 65%, #090611);
+  background: radial-gradient(
+    circle at top,
+    #30204c,
+    #160b25 65%,
+    #090611
+  );
 }
 
 .page {
@@ -27,150 +33,123 @@ body {
   text-align: center;
 }
 
-/* BOTH PAGE DESIGN */
-
 .profile-img {
   width: 145px;
   height: 145px;
-  border-radius: 50%;
   object-fit: cover;
-  border: 4px solid #986aff;
-  box-shadow: 0 0 22px rgba(152,106,255,.55);
-  margin: 15px auto 20px;
-  display: block;
+  border-radius: 50%;
+  border: 3px solid #986aff;
+  box-shadow: 0 0 25px rgba(152,106,255,.55);
+  margin: 12px auto 15px;
 }
 
 .main-title {
   font-size: 32px;
-  font-weight: bold;
-  text-shadow: 0 0 14px #986aff;
-  margin: 8px 0;
+  font-weight: 900;
+  margin: 10px 0 5px;
+  color: #fff;
+  text-shadow: 0 0 15px rgba(152,106,255,.7);
 }
 
 .subtitle {
+  font-size: 15px;
   color: #d2c8e9;
-  margin: 10px 0 25px;
-  font-size: 16px;
+  margin-bottom: 28px;
 }
 
-/* BUTTONS */
-
-.entry-row,
-.main-action-row {
+.button-row {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 15px 0;
-  width: 100%;
+  margin: 16px 0;
 }
 
 .entry-btn,
 .main-btn {
-  flex: 1;
-  min-width: 0;
+  width: 100%;
   min-height: 58px;
-  padding: 13px 9px;
-  border: 0;
+  border: none;
   border-radius: 13px;
   color: white;
-  text-decoration: none;
   font-size: 16px;
-  font-weight: bold;
+  font-weight: 900;
+  text-decoration: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
+  padding: 12px 10px;
   cursor: pointer;
   animation: dance 2s ease-in-out infinite;
 }
 
+@keyframes dance {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
 .join-btn,
-.entry-join {
+.entry-join,
+.message-btn {
   background: linear-gradient(110deg, #087de1, #1761d4);
   box-shadow: 0 0 16px rgba(0,132,255,.35);
 }
 
-.message-btn {
-  width: 100%;
-  background: linear-gradient(110deg, #5145d8, #176bdc);
-  box-shadow: 0 0 16px rgba(70,100,255,.3);
-  margin: 15px 0;
-  animation-delay: .25s;
-}
-
 .chat-btn,
 .entry-chat {
-  width: 100%;
   background: linear-gradient(110deg, #08a957, #00c878);
-  box-shadow: 0 0 16px rgba(0,220,120,.3);
-  margin: 15px 0;
-  animation-delay: .5s;
+  box-shadow: 0 0 16px rgba(0,200,120,.3);
+}
+
+.button-logo {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.chat-logo {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
 }
 
 .timer-small {
-  flex-shrink: 0;
   width: 53px;
   height: 53px;
+  min-width: 53px;
   border-radius: 12px;
-  background: rgba(255,255,255,.12);
-  border: 1px solid rgba(255,255,255,.2);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #7cffb1;
-  font-size: 23px;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.2);
+  color: #00f58a;
+  font-size: 20px;
   font-weight: bold;
 }
 
 .note {
-  margin-top: 28px;
-  padding: 16px;
-  border-radius: 13px;
-  background: rgba(255,255,255,.07);
-  border: 1px solid rgba(255,255,255,.12);
-  color: #ddd5ef;
-  font-size: 14px;
-  line-height: 1.7;
+  color: #d2c8e9;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 22px;
 }
 
-footer {
-  margin-top: 32px;
-  color: #9288aa;
+.footer {
+  color: #9e91b9;
   font-size: 12px;
+  margin-top: 35px;
 }
-
-@keyframes dance {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
-}
-
-/* FIRST PAGE */
-
-#browserScreen {
-  display: none;
-}
-
-#browserScreen .page {
-  min-height: 100vh;
-}
-
-.help {
-  display: none;
-  margin-top: 20px;
-  padding: 15px;
-  border-radius: 13px;
-  background: rgba(255,255,255,.1);
-  color: #eee;
-  font-size: 14px;
-  line-height: 1.7;
-  text-align: left;
-}
-
-.help strong { color: #7cffb1; }
-
-/* SECOND PAGE */
 
 #mainWebsite {
+  display: none;
+}
+
+#browserScreen {
   display: none;
 }
 </style>
@@ -178,110 +157,188 @@ footer {
 
 <body>
 
-<!-- FIRST PAGE: INSTAGRAM -->
+<!-- FIRST PAGE -->
+<div class="page" id="browserScreen">
 
-<div id="browserScreen">
-  <div class="page">
+  <img src="gurpreet.jpg" class="profile-img" alt="Punjabi King">
 
-    <img src="gurpreet.jpg" class="profile-img" alt="Punjabi King">
+  <div class="main-title">Punjabi King</div>
+  <div class="subtitle">Singh Is King</div>
 
-    <div class="main-title">Punjabi King</div>
+  <div class="button-row">
+    <button class="entry-btn entry-join" onclick="openExternalBrowser()">
 
-    <div class="subtitle">Welcome to Punjabi King</div>
+      <svg class="button-logo" viewBox="0 0 24 24" fill="white">
+        <path d="M21.8 3.2 18.6 20c-.2 1.2-.9 1.5-1.8 1l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.7 1.1 12.2c-1.1-.3-1.1-1.1.2-1.6L20 3.3c.9-.3 1.9.2 1.8-.1z"/>
+      </svg>
 
-    <div class="entry-row">
+      JOIN NOW
 
-      <button type="button"
-              class="entry-btn entry-join"
-              onclick="openExternalBrowser()">
-        JOIN NOW
-      </button>
+      <svg class="button-logo" viewBox="0 0 24 24" fill="white">
+        <path d="M21.8 3.2 18.6 20c-.2 1.2-.9 1.5-1.8 1l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.7 1.1 12.2c-1.1-.3-1.1-1.1.2-1.6L20 3.3c.9-.3 1.9.2 1.8-.1z"/>
+      </svg>
 
-      <div class="timer-small" id="firstTimer">5</div>
-
-    </div>
-
-    <button type="button"
-            class="entry-btn entry-chat"
-            onclick="openExternalBrowser()">
-      CHAT NOW
     </button>
 
-    <div class="help" id="browserHelp">
-      <strong>बाहरी ब्राउज़र में खोलने के लिए:</strong>
-      <br><br>
-      1. Instagram के ऊपर तीन डॉट (⋯) दबाएँ।
-      <br>
-      2. Open in Browser चुनें।
-      <br>
-      3. iPhone पर Safari या उपलब्ध ब्राउज़र चुनें।
-    </div>
-
-    <footer>© Since 2019 Punjabi King</footer>
-
+    <div class="timer-small" id="firstTimer">5</div>
   </div>
+
+  <div class="button-row">
+    <button class="entry-btn entry-chat" onclick="openExternalBrowser()">
+
+      <svg class="chat-logo" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
+      </svg>
+
+      CHAT NOW
+
+      <svg class="chat-logo" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
+      </svg>
+
+    </button>
+  </div>
+
+  <div class="note">
+    Please open this page in your browser to continue.
+  </div>
+
+  <div class="footer">© Since 2019 Punjabi King</div>
 </div>
 
 
-<!-- SECOND PAGE: MAIN WEBSITE -->
+<!-- SECOND PAGE -->
+<div class="page" id="mainWebsite">
 
-<div id="mainWebsite">
-  <div class="page">
+  <img src="gurpreet.jpg" class="profile-img" alt="Punjabi King">
 
-    <img src="gurpreet.jpg" class="profile-img" alt="Punjabi King">
+  <div class="main-title">Punjabi King</div>
+  <div class="subtitle">Singh Is King</div>
 
-    <div class="main-title">Punjabi King</div>
+  <div class="button-row">
+    <a class="main-btn join-btn"
+       href="https://t.me/+h5ccl2T_nFcyMzll">
 
-    <div class="subtitle">Welcome to Punjabi King</div>
+      <svg class="button-logo" viewBox="0 0 24 24" fill="white">
+        <path d="M21.8 3.2 18.6 20c-.2 1.2-.9 1.5-1.8 1l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.7 1.1 12.2c-1.1-.3-1.1-1.1.2-1.6L20 3.3c.9-.3 1.9.2 1.8-.1z"/>
+      </svg>
 
-    <div class="main-action-row">
+      JOIN CHANNEL VIP
 
-      <a class="main-btn join-btn"
-         href="https://t.me/+h5ccl2T_nFcyMzll"
-         target="_blank"
-         rel="noopener">
-        JOIN CHANNEL VIP
-      </a>
+      <svg class="button-logo" viewBox="0 0 24 24" fill="white">
+        <path d="M21.8 3.2 18.6 20c-.2 1.2-.9 1.5-1.8 1l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.7 1.1 12.2c-1.1-.3-1.1-1.1.2-1.6L20 3.3c.9-.3 1.9.2 1.8-.1z"/>
+      </svg>
 
-      <div class="timer-small" id="secondTimer">6</div>
-
-    </div>
-
-    <a class="main-btn message-btn"
-       href="https://t.me/pb777jas"
-       target="_blank"
-       rel="noopener">
-      SEND MESSAGE NOW
     </a>
 
-    <a class="main-btn chat-btn"
-       href="https://wa.me/12342168832"
-       target="_blank"
-       rel="noopener">
-      CHAT WITH ME
-    </a>
-
-    <div class="note">
-      किसी भी जानकारी के लिए Telegram या Green Button से संपर्क करें।
-    </div>
-
-    <footer>© Since 2019 Punjabi King</footer>
-
+    <div class="timer-small" id="secondTimer">6</div>
   </div>
+
+  <div class="button-row">
+    <a class="main-btn message-btn"
+       href="https://t.me/pb777jas">
+
+      <svg class="button-logo" viewBox="0 0 24 24" fill="white">
+        <path d="M21.8 3.2 18.6 20c-.2 1.2-.9 1.5-1.8 1l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.7 1.1 12.2c-1.1-.3-1.1-1.1.2-1.6L20 3.3c.9-.3 1.9.2 1.8-.1z"/>
+      </svg>
+
+      SEND MESSAGE NOW
+
+      <svg class="button-logo" viewBox="0 0 24 24" fill="white">
+        <path d="M21.8 3.2 18.6 20c-.2 1.2-.9 1.5-1.8 1l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.7 1.1 12.2c-1.1-.3-1.1-1.1.2-1.6L20 3.3c.9-.3 1.9.2 1.8-.1z"/>
+      </svg>
+
+    </a>
+  </div>
+
+  <div class="button-row">
+    <a class="main-btn chat-btn"
+       href="https://wa.me/12342168832">
+
+      <svg class="chat-logo" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
+      </svg>
+
+      CHAT WITH ME
+
+      <svg class="chat-logo" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
+      </svg>
+
+    </a>
+  </div>
+
+  <div class="note">
+    Welcome to Punjabi King
+  </div>
+
+  <div class="footer">© Since 2019 Punjabi King</div>
 </div>
 
 
 <script>
-const browserScreen = document.getElementById("browserScreen");
-const mainWebsite = document.getElementById("mainWebsite");
-
 const userAgent = navigator.userAgent || "";
 const isInstagram = /Instagram/i.test(userAgent);
 const isAndroid = /Android/i.test(userAgent);
 const isIOS = /iPhone|iPad|iPod/i.test(userAgent);
 
+const browserScreen = document.getElementById("browserScreen");
+const mainWebsite = document.getElementById("mainWebsite");
 
-/* SHOW CORRECT PAGE */
+function openExternalBrowser() {
+  const currentUrl = window.location.href;
+
+  if (isAndroid) {
+    const cleanUrl = currentUrl.replace(/^https?:\/\//, "");
+
+    window.location.href =
+      "intent://" + cleanUrl +
+      "#Intent;scheme=https;package=com.android.chrome;end";
+
+  } else if (isIOS) {
+    const safariUrl = currentUrl.replace(/^https:\/\//, "");
+
+    window.location.href = "x-safari-https://" + safariUrl;
+
+    setTimeout(function() {
+      alert("अगर Safari नहीं खुलता है, तो ऊपर ⋯ दबाकर Open in Browser चुनें।");
+    }, 1200);
+
+  } else {
+    window.open(currentUrl, "_blank");
+  }
+}
+
+function startFirstTimer() {
+  let count = 5;
+  const timer = document.getElementById("firstTimer");
+
+  const interval = setInterval(function() {
+    count--;
+    timer.textContent = count;
+
+    if (count <= 0) {
+      clearInterval(interval);
+      openExternalBrowser();
+    }
+  }, 1000);
+}
+
+function startSecondTimer() {
+  let count = 6;
+  const timer = document.getElementById("secondTimer");
+
+  const interval = setInterval(function() {
+    count--;
+    timer.textContent = count;
+
+    if (count <= 0) {
+      clearInterval(interval);
+      window.location.href =
+        "tg://join?invite=h5ccl2T_nFcyMzll";
+    }
+  }, 1000);
+}
 
 if (isInstagram) {
   browserScreen.style.display = "block";
@@ -291,96 +348,6 @@ if (isInstagram) {
   browserScreen.style.display = "none";
   mainWebsite.style.display = "block";
   startSecondTimer();
-}
-
-
-/* FIRST PAGE: 5 SECOND TIMER */
-
-function startFirstTimer() {
-  let seconds = 5;
-  const timer = document.getElementById("firstTimer");
-
-  const interval = setInterval(() => {
-    seconds--;
-    timer.textContent = Math.max(seconds, 0);
-
-    if (seconds <= 0) {
-      clearInterval(interval);
-      openExternalBrowser(false);
-    }
-  }, 1000);
-}
-
-
-/* OPEN EXTERNAL BROWSER */
-
-function openExternalBrowser(isUserClick = true) {
-  const currentUrl = window.location.href;
-
-  if (isIOS) {
-
-    // Try opening Safari on iPhone
-    if (isUserClick) {
-      document.getElementById("browserHelp").style.display = "block";
-    }
-
-    const safariUrl = currentUrl.replace(
-      /^https:/i,
-      "x-safari-https:"
-    );
-
-    window.location.assign(safariUrl);
-
-    // Show fallback if Instagram blocks the attempt
-    setTimeout(() => {
-      document.getElementById("browserHelp").style.display = "block";
-    }, 1500);
-
-  } else if (isAndroid) {
-
-    // Keep existing Android Chrome method
-    const cleanUrl = currentUrl.replace(/^https?:\/\//i, "");
-
-    const chromeIntent =
-      "intent://" + cleanUrl +
-      "#Intent;scheme=https;package=com.android.chrome;end";
-
-    window.location.href = chromeIntent;
-
-    setTimeout(() => {
-      document.getElementById("browserHelp").style.display = "block";
-    }, 1500);
-
-  } else {
-
-    document.getElementById("browserHelp").style.display = "block";
-
-  }
-}
-
-
-/* SECOND PAGE: 6 SECOND TIMER */
-
-function startSecondTimer() {
-  let seconds = 6;
-  const timer = document.getElementById("secondTimer");
-
-  const interval = setInterval(() => {
-    seconds--;
-    timer.textContent = Math.max(seconds, 0);
-
-    if (seconds <= 0) {
-      clearInterval(interval);
-      openTelegramChannel();
-    }
-  }, 1000);
-}
-
-
-/* OPEN VIP CHANNEL JOIN PAGE */
-
-function openTelegramChannel() {
-  window.location.href = "tg://join?invite=h5ccl2T_nFcyMzll";
 }
 </script>
 
