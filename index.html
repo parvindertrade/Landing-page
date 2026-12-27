@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100d27">
+<meta name="theme-color" content="#160b25">
 <title>Punjabi King</title>
 
 <style>
@@ -15,12 +15,7 @@ body {
   min-height: 100vh;
   font-family: Arial, sans-serif;
   color: white;
-  background:
-    radial-gradient(circle at top, #29205a 0%, #100d27 55%, #070713 100%);
-}
-
-button, a {
-  -webkit-tap-highlight-color: transparent;
+  background: radial-gradient(circle at top, #30204c, #160b25 65%, #090611);
 }
 
 .page {
@@ -28,211 +23,209 @@ button, a {
   max-width: 430px;
   min-height: 100vh;
   margin: auto;
-  padding: 28px 20px;
+  padding: 25px 20px;
   text-align: center;
 }
 
-/* EXTERNAL BROWSER SCREEN */
+/* INSTAGRAM FIRST SCREEN */
 
 #browserScreen {
   display: none;
   min-height: 100vh;
-  width: 100%;
   align-items: center;
   justify-content: center;
-  padding: 25px 20px;
+  padding: 22px;
 }
 
 .browser-card {
   width: 100%;
   max-width: 400px;
-  padding: 35px 22px;
-  border: 1px solid rgba(255,255,255,.15);
-  border-radius: 24px;
+  padding: 30px 20px;
+  border-radius: 22px;
   background: rgba(255,255,255,.07);
-  box-shadow: 0 12px 40px rgba(0,0,0,.35);
+  border: 1px solid rgba(255,255,255,.14);
   text-align: center;
+  box-shadow: 0 10px 35px rgba(0,0,0,.35);
 }
 
 .browser-card h1 {
+  font-size: 31px;
   margin: 0 0 10px;
-  font-size: 32px;
-  color: #fff;
-  text-shadow: 0 0 15px #765bff;
+  text-shadow: 0 0 15px #a36aff;
 }
 
 .browser-card p {
-  color: #d5d1ee;
-  font-size: 15px;
+  color: #d8cdea;
   margin: 10px 0 25px;
 }
 
-.timer-display {
-  margin: 25px 0;
-  color: #7cffb1;
-  font-size: 38px;
-  font-weight: bold;
-  text-shadow: 0 0 15px rgba(124,255,177,.5);
+/* TIMER + BUTTON SIDE BY SIDE */
+
+.entry-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 12px 0;
 }
 
-.external-btn {
-  display: none;
-  width: 100%;
-  min-height: 65px;
-  align-items: center;
-  justify-content: center;
+.entry-btn {
+  flex: 1;
+  min-width: 0;
+  min-height: 62px;
   border: 0;
-  border-radius: 15px;
-  background: linear-gradient(110deg, #087de1, #1761d4);
+  border-radius: 14px;
+  padding: 12px;
   color: white;
   font-size: 18px;
   font-weight: bold;
   cursor: pointer;
-  box-shadow: 0 0 20px rgba(0,132,255,.5);
-  animation: dance 1.8s infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  animation: dance 1.8s ease-in-out infinite;
+}
+
+.entry-join {
+  background: linear-gradient(110deg, #087de1, #5145d8);
+  box-shadow: 0 0 16px rgba(70,100,255,.4);
+}
+
+.entry-chat {
+  width: 100%;
+  background: linear-gradient(110deg, #08a957, #00c878);
+  box-shadow: 0 0 16px rgba(0,220,120,.3);
+}
+
+.timer-small {
+  flex-shrink: 0;
+  width: 53px;
+  height: 53px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7cffb1;
+  font-size: 23px;
+  font-weight: bold;
 }
 
 .help {
   display: none;
-  margin-top: 22px;
-  padding: 16px;
-  border-radius: 14px;
-  background: rgba(255,255,255,.10);
-  color: white;
-  line-height: 1.7;
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 13px;
+  background: rgba(255,255,255,.1);
+  color: #eee;
   font-size: 14px;
+  line-height: 1.7;
   text-align: left;
 }
 
-.help strong {
-  color: #7cffb1;
-}
-
-.small-text {
-  font-size: 12px !important;
-  color: #aaa5c5 !important;
-  margin-top: 20px !important;
-}
-
-/* ANIMATION */
+.help strong { color: #7cffb1; }
 
 @keyframes dance {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
+  50% { transform: translateY(-4px); }
 }
 
 /* MAIN WEBSITE */
 
-#mainWebsite {
-  display: none;
-}
+#mainWebsite { display: none; }
 
 .profile-img {
   width: 145px;
   height: 145px;
-  object-fit: cover;
   border-radius: 50%;
-  border: 4px solid #8b68ff;
-  box-shadow: 0 0 25px rgba(139,104,255,.6);
+  object-fit: cover;
+  border: 4px solid #986aff;
+  box-shadow: 0 0 22px rgba(152,106,255,.55);
   margin: 15px auto 20px;
 }
 
 .main-title {
   font-size: 32px;
   font-weight: bold;
+  text-shadow: 0 0 14px #986aff;
   margin: 8px 0;
-  color: #fff;
-  text-shadow: 0 0 15px #785bff;
 }
 
 .subtitle {
-  color: #c9c3e8;
+  color: #d2c8e9;
+  margin: 10px 0 25px;
   font-size: 16px;
-  margin: 10px 0 25px;
 }
 
-/* TOP TIMER */
+/* MAIN BUTTONS WITH SIDE TIMER */
 
-.action-timer {
-  display: none;
-  margin: 10px 0 25px;
-  padding: 15px;
-  border-radius: 14px;
-  background: rgba(255,255,255,.08);
-  color: #7cffb1;
-  font-size: 19px;
-  font-weight: bold;
+.main-action-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 0;
 }
-
-.action-seconds {
-  display: block;
-  font-size: 34px;
-  margin-top: 8px;
-  text-shadow: 0 0 15px rgba(124,255,177,.5);
-}
-
-/* MAIN BUTTONS */
 
 .main-btn {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   min-height: 58px;
-  padding: 14px 12px;
-  margin: 16px 0;
-  border-radius: 14px;
+  padding: 13px 9px;
+  border-radius: 13px;
   color: white;
   text-decoration: none;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: bold;
-  letter-spacing: .3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   animation: dance 2s ease-in-out infinite;
-  transition: transform .2s;
-}
-
-.main-btn:active {
-  transform: scale(.96);
 }
 
 .join-btn {
   background: linear-gradient(110deg, #087de1, #1761d4);
-  box-shadow: 0 0 18px rgba(0,132,255,.4);
+  box-shadow: 0 0 16px rgba(0,132,255,.35);
 }
 
 .message-btn {
-  background: linear-gradient(110deg, #176bdc, #5145d8);
-  box-shadow: 0 0 18px rgba(70,100,255,.35);
+  width: 100%;
+  background: linear-gradient(110deg, #5145d8, #176bdc);
+  box-shadow: 0 0 16px rgba(70,100,255,.3);
+  margin: 15px 0;
   animation-delay: .25s;
 }
 
 .chat-btn {
+  width: 100%;
   background: linear-gradient(110deg, #08a957, #00c878);
-  box-shadow: 0 0 18px rgba(0,220,120,.35);
+  box-shadow: 0 0 16px rgba(0,220,120,.3);
+  margin: 15px 0;
   animation-delay: .5s;
 }
 
 .button-icon {
-  width: 25px;
-  height: 25px;
+  width: 23px;
+  height: 23px;
   flex-shrink: 0;
 }
 
 .note {
-  margin-top: 30px;
-  padding: 17px;
-  border: 1px solid rgba(255,255,255,.13);
-  border-radius: 14px;
+  margin-top: 28px;
+  padding: 16px;
+  border-radius: 13px;
   background: rgba(255,255,255,.07);
-  color: #ddd8f4;
+  border: 1px solid rgba(255,255,255,.12);
+  color: #ddd5ef;
   font-size: 14px;
   line-height: 1.7;
 }
 
 footer {
-  margin-top: 35px;
-  color: #8983a8;
+  margin-top: 32px;
+  color: #9288aa;
   font-size: 12px;
 }
 </style>
@@ -240,7 +233,7 @@ footer {
 
 <body>
 
-<!-- FIRST SCREEN -->
+<!-- INSTAGRAM SCREEN -->
 
 <div id="browserScreen">
   <div class="browser-card">
@@ -248,27 +241,29 @@ footer {
     <h1>Punjabi King</h1>
     <p>Welcome to Punjabi King</p>
 
-    <div class="timer-display">
-      <span id="browserSeconds">5</span>
+    <div class="entry-row">
+
+      <button class="entry-btn entry-join" onclick="openExternalBrowser()">
+        JOIN NOW
+      </button>
+
+      <div class="timer-small" id="firstTimer">5</div>
+
     </div>
 
-    <button id="externalBtn"
-            class="external-btn"
-            onclick="openExternalBrowser()">
-      OPEN IN EXTERNAL BROWSER →
+    <button class="entry-btn entry-chat" onclick="openExternalBrowser()">
+      CHAT NOW
     </button>
 
     <div class="help" id="browserHelp">
-      <strong>बाहरी ब्राउज़र में खोलें:</strong>
+      <strong>बाहरी ब्राउज़र में खोलने के लिए:</strong>
       <br><br>
-      1. ऊपर तीन डॉट (⋯) दबाएँ।
+      1. Instagram के ऊपर तीन डॉट (⋯) दबाएँ।
       <br>
       2. Open in Browser चुनें।
       <br>
       3. iPhone पर Safari या उपलब्ध ब्राउज़र चुनें।
     </div>
-
-    <p class="small-text">Continue to Punjabi King</p>
 
   </div>
 </div>
@@ -279,222 +274,175 @@ footer {
 <div id="mainWebsite">
   <div class="page">
 
-    <img src="gurpreet.jpg"
-         class="profile-img"
-         alt="Punjabi King">
+    <img src="gurpreet.jpg" class="profile-img" alt="Punjabi King">
 
     <div class="main-title">Punjabi King</div>
 
-    <div class="subtitle">
-      Welcome to Punjabi King
+    <div class="subtitle">Welcome to Punjabi King</div>
+
+    <!-- FIRST BUTTON + 3 SECOND TIMER -->
+
+    <div class="main-action-row">
+
+      <a class="main-btn join-btn"
+         href="https://t.me/+h5ccl2T_nFcyMzll"
+         target="_blank"
+         rel="noopener">
+        JOIN CHANNEL VIP
+      </a>
+
+      <div class="timer-small" id="secondTimer">3</div>
+
     </div>
 
-    <!-- THREE SECOND TIMER AT TOP -->
-
-    <div class="action-timer" id="actionTimer">
-      Please wait
-      <span class="action-seconds" id="actionSeconds">3</span>
-      Seconds...
-    </div>
-
-    <!-- TELEGRAM CHANNEL -->
-
-    <a class="main-btn join-btn"
-       href="https://t.me/+h5ccl2T_nFcyMzll"
-       target="_blank"
-       rel="noopener">
-
-      <svg class="button-icon" viewBox="0 0 24 24" fill="white">
-        <path d="M21.8 3.2 18.6 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.6l-5-1.6c-1.1-.3-1.1-1.1.2-1.6L20.5 2c1-.4 1.8.2 1.3 1.2z"/>
-      </svg>
-
-      JOIN CHANNEL VIP
-
-      <svg class="button-icon" viewBox="0 0 24 24" fill="white">
-        <path d="M21.8 3.2 18.6 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.6l-5-1.6c-1.1-.3-1.1-1.1.2-1.6L20.5 2c1-.4 1.8.2 1.3 1.2z"/>
-      </svg>
-
-    </a>
-
-    <!-- TELEGRAM MESSAGE -->
+    <!-- ORIGINAL TELEGRAM MESSAGE BUTTON -->
 
     <a class="main-btn message-btn"
        href="https://t.me/pb777jas"
        target="_blank"
        rel="noopener">
-
-      <svg class="button-icon" viewBox="0 0 24 24" fill="white">
-        <path d="M21.8 3.2 18.6 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.6l-5-1.6c-1.1-.3-1.1-1.1.2-1.6L20.5 2c1-.4 1.8.2 1.3 1.2z"/>
-      </svg>
-
       SEND MESSAGE NOW
-
-      <svg class="button-icon" viewBox="0 0 24 24" fill="white">
-        <path d="M21.8 3.2 18.6 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.6l-5-1.6c-1.1-.3-1.1-1.1.2-1.6L20.5 2c1-.4 1.8.2 1.3 1.2z"/>
-      </svg>
-
     </a>
 
-    <!-- WHATSAPP -->
+    <!-- ORIGINAL WHATSAPP BUTTON -->
 
     <a class="main-btn chat-btn"
        href="https://wa.me/12342168832"
        target="_blank"
        rel="noopener">
-
-      <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
-      </svg>
-
       CHAT WITH ME
-
-      <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
-      </svg>
-
     </a>
 
     <div class="note">
       किसी भी जानकारी के लिए Telegram या Green Button से संपर्क करें।
     </div>
 
-    <footer>
-      © Since 2019 Punjabi King
-    </footer>
+    <footer>© Since 2019 Punjabi King</footer>
 
   </div>
 </div>
 
 
 <script>
-
-const ua = navigator.userAgent || "";
-
-const isInstagram = /Instagram/i.test(ua);
-const isAndroid = /Android/i.test(ua);
-const isIOS = /iPhone|iPad|iPod/i.test(ua);
-
 const browserScreen = document.getElementById("browserScreen");
 const mainWebsite = document.getElementById("mainWebsite");
 
-const browserSeconds = document.getElementById("browserSeconds");
-const externalBtn = document.getElementById("externalBtn");
-const browserHelp = document.getElementById("browserHelp");
+const userAgent = navigator.userAgent || "";
+const isInstagram = /Instagram/i.test(userAgent);
+const isAndroid = /Android/i.test(userAgent);
+const isIOS = /iPhone|iPad|iPod/i.test(userAgent);
 
-const actionTimer = document.getElementById("actionTimer");
-const actionSeconds = document.getElementById("actionSeconds");
+let browserAttempted = false;
+let telegramAttempted = false;
 
-let actionInterval = null;
-
-
-/* FIRST PAGE: 5 SECOND TIMER */
+/* SHOW CORRECT PAGE */
 
 if (isInstagram) {
-
   browserScreen.style.display = "flex";
   mainWebsite.style.display = "none";
-
-  let seconds = 5;
-
-  const firstTimer = setInterval(function() {
-
-    seconds--;
-    browserSeconds.textContent = seconds;
-
-    if (seconds <= 0) {
-
-      clearInterval(firstTimer);
-
-      browserSeconds.textContent = "READY";
-
-      externalBtn.style.display = "flex";
-
-    }
-
-  }, 1000);
-
+  startFirstTimer();
 } else {
-
   browserScreen.style.display = "none";
   mainWebsite.style.display = "block";
-
-  startActionTimer();
-
+  startSecondTimer();
 }
 
 
-/* OPEN EXTERNAL BROWSER */
+/* 5 SECOND TIMER */
+
+function startFirstTimer() {
+  let seconds = 5;
+  const timer = document.getElementById("firstTimer");
+
+  const interval = setInterval(() => {
+    seconds--;
+
+    if (seconds >= 0) {
+      timer.textContent = seconds;
+    }
+
+    if (seconds <= 0) {
+      clearInterval(interval);
+      openExternalBrowser();
+    }
+  }, 1000);
+}
+
+
+/* OPEN EXTERNAL BROWSER ATTEMPT */
 
 function openExternalBrowser() {
-
-  const currentUrl = window.location.href;
-  const cleanUrl = currentUrl.replace(/^https?:\/\//, "");
+  if (browserAttempted) return;
+  browserAttempted = true;
 
   if (isAndroid) {
 
-    window.location.href =
+    const currentUrl = window.location.href;
+
+    const cleanUrl = currentUrl.replace(/^https?:\/\//, "");
+
+    const chromeIntent =
       "intent://" + cleanUrl +
       "#Intent;scheme=https;package=com.android.chrome;end";
 
-    return;
+    window.location.href = chromeIntent;
+
+    setTimeout(() => {
+      document.getElementById("browserHelp").style.display = "block";
+    }, 1500);
+
+  } else if (isIOS) {
+
+    // Chrome installed होने पर Chrome खोलने का प्रयास।
+    // Safari को वेबसाइट जबरन नहीं खोल सकती।
+
+    const currentUrl = window.location.href;
+    const chromeUrl = currentUrl.replace(/^https:/, "googlechromes:");
+
+    window.location.href = chromeUrl;
+
+    setTimeout(() => {
+      document.getElementById("browserHelp").style.display = "block";
+    }, 1500);
+
+  } else {
+
+    document.getElementById("browserHelp").style.display = "block";
+
   }
-
-  if (isIOS) {
-
-    browserHelp.style.display = "block";
-
-    // iOS external browser opening is controlled by the user.
-    return;
-
-  }
-
-  browserHelp.style.display = "block";
-
 }
 
 
-/* SECOND PAGE: TOP 3 SECOND TIMER */
+/* 3 SECOND TIMER ON MAIN PAGE */
 
-function startActionTimer() {
-
-  const buttons = document.querySelectorAll(".main-btn");
-
-  buttons.forEach(function(btn) {
-    btn.style.display = "none";
-  });
-
-  actionTimer.style.display = "block";
-
+function startSecondTimer() {
   let seconds = 3;
+  const timer = document.getElementById("secondTimer");
 
-  actionSeconds.textContent = seconds;
-
-  actionInterval = setInterval(function() {
-
+  const interval = setInterval(() => {
     seconds--;
 
-    actionSeconds.textContent = seconds;
-
-    if (seconds <= 0) {
-
-      clearInterval(actionInterval);
-
-      actionTimer.style.display = "none";
-
-      buttons.forEach(function(btn) {
-        btn.style.display = "flex";
-      });
-
-      // Attempt to open Telegram automatically.
-      // Browser may block this without a user gesture.
-      window.location.href = "tg://resolve?domain=pb777jas";
-
+    if (seconds >= 0) {
+      timer.textContent = seconds;
     }
 
+    if (seconds <= 0) {
+      clearInterval(interval);
+      openTelegramApp();
+    }
   }, 1000);
-
 }
 
+
+/* TELEGRAM APP AUTO-LAUNCH ATTEMPT */
+
+function openTelegramApp() {
+  if (telegramAttempted) return;
+  telegramAttempted = true;
+
+  // पुराने तीनों बटन पेज पर उपलब्ध रहेंगे।
+  window.location.href = "tg://resolve?domain=pb777jas";
+}
 </script>
 
 </body>
