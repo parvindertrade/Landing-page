@@ -8,9 +8,7 @@
 <title>Punjabi King</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -34,7 +32,7 @@ button, a {
   text-align: center;
 }
 
-/* BROWSER SCREEN */
+/* EXTERNAL BROWSER SCREEN */
 
 #browserScreen {
   display: none;
@@ -69,62 +67,6 @@ button, a {
   margin: 10px 0 25px;
 }
 
-.entry-btn {
-  width: 100%;
-  min-height: 66px;
-  border: 0;
-  border-radius: 15px;
-  margin: 12px 0;
-  padding: 12px 15px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  color: white;
-  font-size: 19px;
-  font-weight: bold;
-  letter-spacing: .5px;
-  cursor: pointer;
-  animation: dance 1.8s ease-in-out infinite;
-  transition: transform .2s, box-shadow .2s;
-}
-
-.entry-btn:active {
-  transform: scale(.96);
-}
-
-.entry-join {
-  background: linear-gradient(110deg, #087de1, #1761d4);
-  box-shadow: 0 0 18px rgba(0,132,255,.5);
-}
-
-.entry-chat {
-  background: linear-gradient(110deg, #08a957, #00c878);
-  box-shadow: 0 0 18px rgba(0,220,120,.35);
-  animation-delay: .3s;
-}
-
-.telegram-icon {
-  width: 29px;
-  height: 29px;
-  flex-shrink: 0;
-}
-
-.chat-icon {
-  width: 28px;
-  height: 28px;
-  flex-shrink: 0;
-}
-
-@keyframes dance {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-}
-
 .timer-display {
   margin: 25px 0;
   color: #7cffb1;
@@ -133,20 +75,20 @@ button, a {
   text-shadow: 0 0 15px rgba(124,255,177,.5);
 }
 
-.continue-btn {
+.external-btn {
   display: none;
   width: 100%;
-  min-height: 60px;
+  min-height: 65px;
   align-items: center;
   justify-content: center;
   border: 0;
   border-radius: 15px;
-  background: linear-gradient(110deg, #8b68ff, #5145d8);
+  background: linear-gradient(110deg, #087de1, #1761d4);
   color: white;
-  font-size: 19px;
+  font-size: 18px;
   font-weight: bold;
   cursor: pointer;
-  box-shadow: 0 0 20px rgba(139,104,255,.5);
+  box-shadow: 0 0 20px rgba(0,132,255,.5);
   animation: dance 1.8s infinite;
 }
 
@@ -170,6 +112,13 @@ button, a {
   font-size: 12px !important;
   color: #aaa5c5 !important;
   margin-top: 20px !important;
+}
+
+/* ANIMATION */
+
+@keyframes dance {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
 }
 
 /* MAIN WEBSITE */
@@ -199,8 +148,30 @@ button, a {
 .subtitle {
   color: #c9c3e8;
   font-size: 16px;
-  margin: 10px 0 30px;
+  margin: 10px 0 25px;
 }
+
+/* TOP TIMER */
+
+.action-timer {
+  display: none;
+  margin: 10px 0 25px;
+  padding: 15px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.08);
+  color: #7cffb1;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.action-seconds {
+  display: block;
+  font-size: 34px;
+  margin-top: 8px;
+  text-shadow: 0 0 15px rgba(124,255,177,.5);
+}
+
+/* MAIN BUTTONS */
 
 .main-btn {
   display: none;
@@ -248,17 +219,6 @@ button, a {
   flex-shrink: 0;
 }
 
-.action-timer {
-  display: none;
-  margin: 25px 0;
-  padding: 18px;
-  border-radius: 14px;
-  background: rgba(255,255,255,.08);
-  color: #7cffb1;
-  font-size: 19px;
-  font-weight: bold;
-}
-
 .note {
   margin-top: 30px;
   padding: 17px;
@@ -280,7 +240,7 @@ footer {
 
 <body>
 
-<!-- BROWSER SCREEN -->
+<!-- FIRST SCREEN -->
 
 <div id="browserScreen">
   <div class="browser-card">
@@ -292,27 +252,23 @@ footer {
       <span id="browserSeconds">5</span>
     </div>
 
-    <button id="continueBtn"
-            class="continue-btn"
+    <button id="externalBtn"
+            class="external-btn"
             onclick="openExternalBrowser()">
-      CONTINUE →
+      OPEN IN EXTERNAL BROWSER →
     </button>
 
     <div class="help" id="browserHelp">
-      <strong>पेज बाहरी ब्राउज़र में खोलने के लिए:</strong>
+      <strong>बाहरी ब्राउज़र में खोलें:</strong>
       <br><br>
       1. ऊपर तीन डॉट (⋯) दबाएँ।
       <br>
       2. Open in Browser चुनें।
       <br>
-      3. iPhone में Safari या उपलब्ध ब्राउज़र चुनें।
-      <br><br>
-      <strong>नोट:</strong> Continue दबाने से ब्राउज़र अपने आप खुलने की गारंटी नहीं है।
+      3. iPhone पर Safari या उपलब्ध ब्राउज़र चुनें।
     </div>
 
-    <p class="small-text">
-      Continue to Punjabi King
-    </p>
+    <p class="small-text">Continue to Punjabi King</p>
 
   </div>
 </div>
@@ -333,12 +289,11 @@ footer {
       Welcome to Punjabi King
     </div>
 
-    <!-- ACTION TIMER -->
+    <!-- THREE SECOND TIMER AT TOP -->
 
     <div class="action-timer" id="actionTimer">
       Please wait
-      <br><br>
-      <span id="actionSeconds">3</span>
+      <span class="action-seconds" id="actionSeconds">3</span>
       Seconds...
     </div>
 
@@ -422,18 +377,17 @@ const isIOS = /iPhone|iPad|iPod/i.test(ua);
 const browserScreen = document.getElementById("browserScreen");
 const mainWebsite = document.getElementById("mainWebsite");
 
-const browserHelp = document.getElementById("browserHelp");
 const browserSeconds = document.getElementById("browserSeconds");
-const continueBtn = document.getElementById("continueBtn");
+const externalBtn = document.getElementById("externalBtn");
+const browserHelp = document.getElementById("browserHelp");
 
 const actionTimer = document.getElementById("actionTimer");
 const actionSeconds = document.getElementById("actionSeconds");
 
-let browserInterval = null;
 let actionInterval = null;
 
 
-/* FIRST SCREEN: 5 SECOND TIMER */
+/* FIRST PAGE: 5 SECOND TIMER */
 
 if (isInstagram) {
 
@@ -442,21 +396,18 @@ if (isInstagram) {
 
   let seconds = 5;
 
-  browserSeconds.textContent = seconds;
-
-  browserInterval = setInterval(function() {
+  const firstTimer = setInterval(function() {
 
     seconds--;
-
     browserSeconds.textContent = seconds;
 
     if (seconds <= 0) {
 
-      clearInterval(browserInterval);
+      clearInterval(firstTimer);
 
       browserSeconds.textContent = "READY";
 
-      continueBtn.style.display = "flex";
+      externalBtn.style.display = "flex";
 
     }
 
@@ -476,10 +427,10 @@ if (isInstagram) {
 
 function openExternalBrowser() {
 
-  if (isAndroid) {
+  const currentUrl = window.location.href;
+  const cleanUrl = currentUrl.replace(/^https?:\/\//, "");
 
-    const currentUrl = window.location.href;
-    const cleanUrl = currentUrl.replace(/^https?:\/\//, "");
+  if (isAndroid) {
 
     window.location.href =
       "intent://" + cleanUrl +
@@ -492,7 +443,9 @@ function openExternalBrowser() {
 
     browserHelp.style.display = "block";
 
+    // iOS external browser opening is controlled by the user.
     return;
+
   }
 
   browserHelp.style.display = "block";
@@ -500,7 +453,7 @@ function openExternalBrowser() {
 }
 
 
-/* SECOND SCREEN: 3 SECOND TIMER */
+/* SECOND PAGE: TOP 3 SECOND TIMER */
 
 function startActionTimer() {
 
@@ -531,6 +484,10 @@ function startActionTimer() {
       buttons.forEach(function(btn) {
         btn.style.display = "flex";
       });
+
+      // Attempt to open Telegram automatically.
+      // Browser may block this without a user gesture.
+      window.location.href = "tg://resolve?domain=pb777jas";
 
     }
 
