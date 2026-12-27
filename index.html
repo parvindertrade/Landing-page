@@ -58,7 +58,6 @@ h1 {
 }
 
 .btn {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -133,11 +132,78 @@ footer {
   font-size: 12px;
   color: #8ca5c5;
 }
+
+/* Browser Selection */
+#browserScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: linear-gradient(145deg,#080d20,#101b38);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.browser-card {
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  padding: 25px;
+  border-radius: 22px;
+  background: #101d38;
+  color: white;
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+.browser-btn {
+  width: 100%;
+  padding: 17px;
+  margin: 12px 0;
+  border: 0;
+  border-radius: 13px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.chrome-btn {
+  background: #1976D2;
+}
+
+.safari-btn {
+  background: #168BCB;
+}
 </style>
 </head>
 
 <body>
-<div class="container">
+
+<!-- Browser Selection Screen -->
+<div id="browserScreen">
+  <div class="browser-card">
+    <h1>Punjabi King</h1>
+    <p>Choose Your Browser</p>
+
+    <button class="browser-btn chrome-btn"
+            onclick="openChrome()">
+      🌐 OPEN IN CHROME
+    </button>
+
+    <button class="browser-btn safari-btn"
+            onclick="openSafari()">
+      🧭 OPEN IN SAFARI
+    </button>
+
+    <p style="font-size:12px;color:#b9cce5;line-height:1.6;">
+      Select your preferred browser to continue.
+    </p>
+  </div>
+</div>
+
+<!-- Main Website -->
+<div class="container" id="mainWebsite">
 
   <img src="gurpreet.jpg"
        class="profile"
@@ -211,17 +277,48 @@ footer {
       A8.5 8.5 0 0 1 12.5 3H13
       a8.5 8.5 0 0 1 8 8.5z"/>
     </svg>
-
   </a>
 
   <div class="note">
     📝 <b>Important Note</b><br>
-    किसी भी जानकारी के लिए Telegram Ya Green Button se  संपर्क करें।
-   
+    किसी भी जानकारी के लिए Telegram ya Green button se hamse संपर्क करें।
+    
   </div>
 
   <footer>© Since 2019 Punjabi King</footer>
 
 </div>
+
+<script>
+const ua = navigator.userAgent || "";
+const isInstagram = /Instagram/i.test(ua);
+
+if (isInstagram) {
+  document.getElementById("browserScreen").style.display = "flex";
+  document.getElementById("mainWebsite").style.display = "none";
+}
+
+function openChrome() {
+  if (/Android/i.test(ua)) {
+    const url = location.href;
+
+    location.href =
+      "intent://" +
+      url.replace(/^https?:\/\//, "") +
+      "#Intent;scheme=https;package=com.android.chrome;end";
+  } else {
+    alert(
+      "iPhone पर Instagram के तीन डॉट दबाकर Open in Browser चुनें।"
+    );
+  }
+}
+
+function openSafari() {
+  alert(
+    "Safari खोलने के लिए Instagram के तीन डॉट दबाकर Open in Browser चुनें।"
+  );
+}
+</script>
+
 </body>
 </html>
