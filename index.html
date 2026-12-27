@@ -7,17 +7,14 @@
 <title>Punjabi King</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   min-height: 100vh;
   font-family: Arial, sans-serif;
   color: white;
-  background:
-    radial-gradient(circle at top, #45216b 0%, #21102f 45%, #100817 100%);
+  background: radial-gradient(circle at top, #45216b, #21102f 55%, #100817);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -66,6 +63,7 @@ h1 {
 .main-btn {
   flex: 1;
   display: block;
+  width: 100%;
   padding: 15px 10px;
   border: none;
   border-radius: 12px;
@@ -77,6 +75,8 @@ h1 {
   background: linear-gradient(100deg, #8d32d1, #c044e8);
   box-shadow: 0 5px 16px rgba(174,65,224,.3);
   animation: pulse 1.8s infinite;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .timer {
@@ -128,7 +128,7 @@ footer {
 
 <body>
 
-<!-- INSTAGRAM BROWSER SCREEN -->
+<!-- INSTAGRAM SCREEN -->
 <div class="page" id="browserScreen">
 
   <img src="gurpreet.jpg" class="profile" alt="Punjabi King">
@@ -137,20 +137,20 @@ footer {
   <div class="subtitle">Welcome to Punjabi King</div>
 
   <div class="button-row">
-    <button class="main-btn" onclick="openExternalBrowser()">
+    <button type="button" class="main-btn" onclick="openExternalBrowser()">
       JOIN NOW
     </button>
     <div class="timer" id="browserTimer">5s</div>
   </div>
 
   <div class="button-row">
-    <button class="main-btn" onclick="openExternalBrowser()">
+    <button type="button" class="main-btn" onclick="openExternalBrowser()">
       CHAT NOW
     </button>
   </div>
 
   <div class="help" id="browserHelp">
-    If browser does not open automatically:<br>
+    To continue in Safari or Chrome:<br>
     Instagram के ऊपर तीन डॉट (⋮) दबाएँ और
     <b>Open in Browser</b> चुनें।
   </div>
@@ -168,24 +168,21 @@ footer {
   <div class="subtitle">Welcome to Punjabi King</div>
 
   <div class="button-row">
-    <a class="main-btn"
-       href="https://t.me/+h5ccl2T_nFcyMzll">
-       JOIN CHANNEL VIP
+    <a class="main-btn" href="https://t.me/+h5ccl2T_nFcyMzll">
+      JOIN CHANNEL VIP
     </a>
     <div class="timer" id="channelTimer">6s</div>
   </div>
 
   <div class="button-row">
-    <a class="main-btn"
-       href="https://t.me/pb777jas">
-       SEND MESSAGE NOW
+    <a class="main-btn" href="https://t.me/pb777jas">
+      SEND MESSAGE NOW
     </a>
   </div>
 
   <div class="button-row">
-    <a class="main-btn"
-       href="https://wa.me/12342168832">
-       CHAT WITH ME
+    <a class="main-btn" href="https://wa.me/12342168832">
+      CHAT WITH ME
     </a>
   </div>
 
@@ -199,13 +196,10 @@ footer {
 
 <script>
 const ua = navigator.userAgent || "";
-
 const isInstagram = /Instagram/i.test(ua);
 const isAndroid = /Android/i.test(ua);
 const isIOS = /iPhone|iPad|iPod/i.test(ua);
 
-
-// SHOW CORRECT PAGE
 if (isInstagram) {
   document.getElementById("browserScreen").style.display = "block";
   startBrowserTimer();
@@ -215,75 +209,57 @@ if (isInstagram) {
 }
 
 
-// 5 SECOND BROWSER TIMER
+// 5 SECOND TIMER
 function startBrowserTimer() {
   let seconds = 5;
-
   const timer = document.getElementById("browserTimer");
 
-  const interval = setInterval(() => {
+  const interval = setInterval(function() {
     seconds--;
-
     timer.textContent = seconds + "s";
 
     if (seconds <= 0) {
       clearInterval(interval);
       timer.textContent = "OPEN";
+      document.getElementById("browserHelp").style.display = "block";
       openExternalBrowser();
-
-      setTimeout(() => {
-        document.getElementById("browserHelp").style.display = "block";
-      }, 1800);
     }
   }, 1000);
 }
 
 
-// IPHONE SAFARI / ANDROID CHROME
+// BUTTON CLICK - BROWSER OPEN ATTEMPT
 function openExternalBrowser() {
-
   const currentURL = window.location.href;
 
   if (isIOS) {
-
-    // Attempt to open Safari on iPhone
-    const safariURL = currentURL.replace(
-      /^https:/i,
-      "x-safari-https:"
-    ).replace(
-      /^http:/i,
-      "x-safari-http:"
-    );
-
-    window.location.href = safariURL;
+    // iOS Safari attempt
+    const safariURL = "x-safari-" + currentURL;
+    window.location.assign(safariURL);
 
   } else if (isAndroid) {
-
-    // Attempt to open Google Chrome on Android
+    // Android Chrome attempt
     const cleanURL = currentURL.replace(/^https?:\/\//i, "");
 
     const chromeIntent =
       "intent://" + cleanURL +
       "#Intent;scheme=https;package=com.android.chrome;end";
 
-    window.location.href = chromeIntent;
+    window.location.assign(chromeIntent);
 
   } else {
-
     window.open(currentURL, "_blank");
   }
 }
 
 
-// 6 SECOND TELEGRAM CHANNEL TIMER
+// 6 SECOND TELEGRAM TIMER
 function startChannelTimer() {
   let seconds = 6;
-
   const timer = document.getElementById("channelTimer");
 
-  const interval = setInterval(() => {
+  const interval = setInterval(function() {
     seconds--;
-
     timer.textContent = seconds + "s";
 
     if (seconds <= 0) {
@@ -295,7 +271,7 @@ function startChannelTimer() {
 }
 
 
-// OPEN VIP CHANNEL JOIN PAGE
+// VIP CHANNEL JOIN
 function openTelegramChannel() {
   window.location.href = "tg://join?invite=h5ccl2T_nFcyMzll";
 }
