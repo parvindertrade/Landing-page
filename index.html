@@ -34,7 +34,7 @@ button, a {
   text-align: center;
 }
 
-/* FIRST SCREEN */
+/* BROWSER SCREEN */
 
 #browserScreen {
   display: none;
@@ -125,6 +125,31 @@ button, a {
   }
 }
 
+.timer-display {
+  margin: 25px 0;
+  color: #7cffb1;
+  font-size: 38px;
+  font-weight: bold;
+  text-shadow: 0 0 15px rgba(124,255,177,.5);
+}
+
+.continue-btn {
+  display: none;
+  width: 100%;
+  min-height: 60px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 15px;
+  background: linear-gradient(110deg, #8b68ff, #5145d8);
+  color: white;
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(139,104,255,.5);
+  animation: dance 1.8s infinite;
+}
+
 .help {
   display: none;
   margin-top: 22px;
@@ -147,7 +172,7 @@ button, a {
   margin-top: 20px !important;
 }
 
-/* MAIN PUNJABI KING WEBSITE */
+/* MAIN WEBSITE */
 
 #mainWebsite {
   display: none;
@@ -178,7 +203,7 @@ button, a {
 }
 
 .main-btn {
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   gap: 12px;
@@ -223,6 +248,17 @@ button, a {
   flex-shrink: 0;
 }
 
+.action-timer {
+  display: none;
+  margin: 25px 0;
+  padding: 18px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.08);
+  color: #7cffb1;
+  font-size: 19px;
+  font-weight: bold;
+}
+
 .note {
   margin-top: 30px;
   padding: 17px;
@@ -244,7 +280,7 @@ footer {
 
 <body>
 
-<!-- INSTAGRAM BROWSER SCREEN -->
+<!-- BROWSER SCREEN -->
 
 <div id="browserScreen">
   <div class="browser-card">
@@ -252,42 +288,26 @@ footer {
     <h1>Punjabi King</h1>
     <p>Welcome to Punjabi King</p>
 
-    <button class="entry-btn entry-join" onclick="openExternalBrowser()">
+    <div class="timer-display">
+      <span id="browserSeconds">5</span>
+    </div>
 
-      <svg class="telegram-icon" viewBox="0 0 24 24" fill="white">
-        <path d="M21.8 3.2 18.6 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.6l-5-1.6c-1.1-.3-1.1-1.1.2-1.6L20.5 2c1-.4 1.8.2 1.3 1.2z"/>
-      </svg>
-
-      JOIN NOW
-
-      <svg class="telegram-icon" viewBox="0 0 24 24" fill="white">
-        <path d="M21.8 3.2 18.6 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.6l-5-1.6c-1.1-.3-1.1-1.1.2-1.6L20.5 2c1-.4 1.8.2 1.3 1.2z"/>
-      </svg>
-
-    </button>
-
-    <button class="entry-btn entry-chat" onclick="openExternalBrowser()">
-
-      <svg class="chat-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
-      </svg>
-
-      CHAT NOW
-
-      <svg class="chat-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
-      </svg>
-
+    <button id="continueBtn"
+            class="continue-btn"
+            onclick="openExternalBrowser()">
+      CONTINUE →
     </button>
 
     <div class="help" id="browserHelp">
-      <strong>पेज खोलने के लिए:</strong>
+      <strong>पेज बाहरी ब्राउज़र में खोलने के लिए:</strong>
       <br><br>
-      1. Instagram के ऊपर तीन डॉट (⋯) दबाएँ।
+      1. ऊपर तीन डॉट (⋯) दबाएँ।
       <br>
-      2. <strong>Open in Browser</strong> चुनें।
+      2. Open in Browser चुनें।
       <br>
-      3. आपका पेज Safari या उपलब्ध बाहरी ब्राउज़र में खुल जाएगा।
+      3. iPhone में Safari या उपलब्ध ब्राउज़र चुनें।
+      <br><br>
+      <strong>नोट:</strong> Continue दबाने से ब्राउज़र अपने आप खुलने की गारंटी नहीं है।
     </div>
 
     <p class="small-text">
@@ -298,17 +318,28 @@ footer {
 </div>
 
 
-<!-- ORIGINAL MAIN WEBSITE -->
+<!-- MAIN WEBSITE -->
 
 <div id="mainWebsite">
   <div class="page">
 
-    <img src="gurpreet.jpg" class="profile-img" alt="Punjabi King">
+    <img src="gurpreet.jpg"
+         class="profile-img"
+         alt="Punjabi King">
 
     <div class="main-title">Punjabi King</div>
 
     <div class="subtitle">
       Welcome to Punjabi King
+    </div>
+
+    <!-- ACTION TIMER -->
+
+    <div class="action-timer" id="actionTimer">
+      Please wait
+      <br><br>
+      <span id="actionSeconds">3</span>
+      Seconds...
     </div>
 
     <!-- TELEGRAM CHANNEL -->
@@ -330,7 +361,6 @@ footer {
 
     </a>
 
-
     <!-- TELEGRAM MESSAGE -->
 
     <a class="main-btn message-btn"
@@ -349,7 +379,6 @@ footer {
       </svg>
 
     </a>
-
 
     <!-- WHATSAPP -->
 
@@ -370,7 +399,6 @@ footer {
 
     </a>
 
-
     <div class="note">
       किसी भी जानकारी के लिए Telegram या Green Button से संपर्क करें।
     </div>
@@ -384,6 +412,7 @@ footer {
 
 
 <script>
+
 const ua = navigator.userAgent || "";
 
 const isInstagram = /Instagram/i.test(ua);
@@ -392,22 +421,64 @@ const isIOS = /iPhone|iPad|iPod/i.test(ua);
 
 const browserScreen = document.getElementById("browserScreen");
 const mainWebsite = document.getElementById("mainWebsite");
+
 const browserHelp = document.getElementById("browserHelp");
+const browserSeconds = document.getElementById("browserSeconds");
+const continueBtn = document.getElementById("continueBtn");
+
+const actionTimer = document.getElementById("actionTimer");
+const actionSeconds = document.getElementById("actionSeconds");
+
+let browserInterval = null;
+let actionInterval = null;
+
+
+/* FIRST SCREEN: 5 SECOND TIMER */
 
 if (isInstagram) {
+
   browserScreen.style.display = "flex";
   mainWebsite.style.display = "none";
+
+  let seconds = 5;
+
+  browserSeconds.textContent = seconds;
+
+  browserInterval = setInterval(function() {
+
+    seconds--;
+
+    browserSeconds.textContent = seconds;
+
+    if (seconds <= 0) {
+
+      clearInterval(browserInterval);
+
+      browserSeconds.textContent = "READY";
+
+      continueBtn.style.display = "flex";
+
+    }
+
+  }, 1000);
+
 } else {
+
   browserScreen.style.display = "none";
   mainWebsite.style.display = "block";
+
+  startActionTimer();
+
 }
+
+
+/* OPEN EXTERNAL BROWSER */
 
 function openExternalBrowser() {
 
-  const currentUrl = window.location.href;
-
   if (isAndroid) {
 
+    const currentUrl = window.location.href;
     const cleanUrl = currentUrl.replace(/^https?:\/\//, "");
 
     window.location.href =
@@ -419,21 +490,54 @@ function openExternalBrowser() {
 
   if (isIOS) {
 
-    const cleanUrl = currentUrl.replace(/^https:\/\//, "");
-
-    // Try opening Chrome on iPhone/iPad.
-    window.location.href = "googlechromes://" + cleanUrl;
-
-    // If Chrome does not open, show Safari instructions.
-    setTimeout(function() {
-      browserHelp.style.display = "block";
-    }, 1200);
+    browserHelp.style.display = "block";
 
     return;
   }
 
   browserHelp.style.display = "block";
+
 }
+
+
+/* SECOND SCREEN: 3 SECOND TIMER */
+
+function startActionTimer() {
+
+  const buttons = document.querySelectorAll(".main-btn");
+
+  buttons.forEach(function(btn) {
+    btn.style.display = "none";
+  });
+
+  actionTimer.style.display = "block";
+
+  let seconds = 3;
+
+  actionSeconds.textContent = seconds;
+
+  actionInterval = setInterval(function() {
+
+    seconds--;
+
+    actionSeconds.textContent = seconds;
+
+    if (seconds <= 0) {
+
+      clearInterval(actionInterval);
+
+      actionTimer.style.display = "none";
+
+      buttons.forEach(function(btn) {
+        btn.style.display = "flex";
+      });
+
+    }
+
+  }, 1000);
+
+}
+
 </script>
 
 </body>
