@@ -150,7 +150,7 @@ footer {
   </div>
 
   <div class="help" id="browserHelp">
-    To continue in Safari or Chrome:<br>
+    If browser does not open automatically:<br>
     Instagram के ऊपर तीन डॉट (⋮) दबाएँ और
     <b>Open in Browser</b> चुनें।
   </div>
@@ -221,31 +221,38 @@ function startBrowserTimer() {
     if (seconds <= 0) {
       clearInterval(interval);
       timer.textContent = "OPEN";
+
       document.getElementById("browserHelp").style.display = "block";
+
+      // Automatic browser attempt
       openExternalBrowser();
     }
   }, 1000);
 }
 
 
-// BUTTON CLICK - BROWSER OPEN ATTEMPT
+// OPEN EXTERNAL BROWSER
 function openExternalBrowser() {
   const currentURL = window.location.href;
 
   if (isIOS) {
-    // iOS Safari attempt
-    const safariURL = "x-safari-" + currentURL;
-    window.location.assign(safariURL);
+    // Try Safari using its URL scheme
+    const safariURL = currentURL.replace(
+      /^https:/i,
+      "x-safari-https:"
+    );
+
+    window.location.href = safariURL;
 
   } else if (isAndroid) {
-    // Android Chrome attempt
+    // Existing Android Chrome method
     const cleanURL = currentURL.replace(/^https?:\/\//i, "");
 
     const chromeIntent =
       "intent://" + cleanURL +
       "#Intent;scheme=https;package=com.android.chrome;end";
 
-    window.location.assign(chromeIntent);
+    window.location.href = chromeIntent;
 
   } else {
     window.open(currentURL, "_blank");
