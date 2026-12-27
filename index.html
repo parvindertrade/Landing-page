@@ -280,7 +280,7 @@ footer {
 
     <div class="subtitle">Welcome to Punjabi King</div>
 
-    <!-- FIRST BUTTON + 3 SECOND TIMER -->
+    <!-- FIRST BUTTON + 6 SECOND TIMER -->
 
     <div class="main-action-row">
 
@@ -291,11 +291,11 @@ footer {
         JOIN CHANNEL VIP
       </a>
 
-      <div class="timer-small" id="secondTimer">3</div>
+      <div class="timer-small" id="secondTimer">6</div>
 
     </div>
 
-    <!-- ORIGINAL TELEGRAM MESSAGE BUTTON -->
+    <!-- TELEGRAM MESSAGE BUTTON -->
 
     <a class="main-btn message-btn"
        href="https://t.me/pb777jas"
@@ -304,7 +304,7 @@ footer {
       SEND MESSAGE NOW
     </a>
 
-    <!-- ORIGINAL WHATSAPP BUTTON -->
+    <!-- WHATSAPP BUTTON -->
 
     <a class="main-btn chat-btn"
        href="https://wa.me/12342168832"
@@ -332,9 +332,6 @@ const isInstagram = /Instagram/i.test(userAgent);
 const isAndroid = /Android/i.test(userAgent);
 const isIOS = /iPhone|iPad|iPod/i.test(userAgent);
 
-let browserAttempted = false;
-let telegramAttempted = false;
-
 /* SHOW CORRECT PAGE */
 
 if (isInstagram) {
@@ -356,10 +353,7 @@ function startFirstTimer() {
 
   const interval = setInterval(() => {
     seconds--;
-
-    if (seconds >= 0) {
-      timer.textContent = seconds;
-    }
+    timer.textContent = Math.max(seconds, 0);
 
     if (seconds <= 0) {
       clearInterval(interval);
@@ -369,15 +363,15 @@ function startFirstTimer() {
 }
 
 
-/* OPEN EXTERNAL BROWSER ATTEMPT */
+/* EXTERNAL BROWSER */
 
 function openExternalBrowser() {
-  if (browserAttempted) return;
-  browserAttempted = true;
+
+  // बटन दोबारा दबाने पर भी काम करेगा।
+
+  const currentUrl = window.location.href;
 
   if (isAndroid) {
-
-    const currentUrl = window.location.href;
 
     const cleanUrl = currentUrl.replace(/^https?:\/\//, "");
 
@@ -393,10 +387,8 @@ function openExternalBrowser() {
 
   } else if (isIOS) {
 
-    // Chrome installed होने पर Chrome खोलने का प्रयास।
-    // Safari को वेबसाइट जबरन नहीं खोल सकती।
+    // Chrome उपलब्ध हो तो उसे खोलने का प्रयास।
 
-    const currentUrl = window.location.href;
     const chromeUrl = currentUrl.replace(/^https:/, "googlechromes:");
 
     window.location.href = chromeUrl;
@@ -413,35 +405,31 @@ function openExternalBrowser() {
 }
 
 
-/* 3 SECOND TIMER ON MAIN PAGE */
+/* 6 SECOND TIMER ON MAIN PAGE */
 
 function startSecondTimer() {
-  let seconds = 3;
+  let seconds = 6;
   const timer = document.getElementById("secondTimer");
 
   const interval = setInterval(() => {
     seconds--;
-
-    if (seconds >= 0) {
-      timer.textContent = seconds;
-    }
+    timer.textContent = Math.max(seconds, 0);
 
     if (seconds <= 0) {
       clearInterval(interval);
-      openTelegramApp();
+      openTelegramChannel();
     }
   }, 1000);
 }
 
 
-/* TELEGRAM APP AUTO-LAUNCH ATTEMPT */
+/* OPEN VIP CHANNEL JOIN PAGE */
 
-function openTelegramApp() {
-  if (telegramAttempted) return;
-  telegramAttempted = true;
+function openTelegramChannel() {
 
-  // पुराने तीनों बटन पेज पर उपलब्ध रहेंगे।
-  window.location.href = "tg://resolve?domain=pb777jas";
+  // सीधे VIP Channel के Join पेज पर जाने का प्रयास।
+  window.location.href = "tg://join?invite=h5ccl2T_nFcyMzll";
+
 }
 </script>
 
