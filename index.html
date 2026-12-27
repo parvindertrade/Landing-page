@@ -4,337 +4,435 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d27">
 <title>Punjabi King</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   min-height: 100vh;
-  padding: 25px 15px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   font-family: Arial, sans-serif;
   color: white;
   background:
-    radial-gradient(circle at top, #263d70, transparent 55%),
-    linear-gradient(145deg, #080d20, #101b38);
+    radial-gradient(circle at top, #29205a 0%, #100d27 55%, #070713 100%);
 }
 
-.container {
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.page {
   width: 100%;
   max-width: 430px;
-  text-align: center;
-  padding: 25px 20px;
-  border-radius: 25px;
-  background: rgba(12,23,48,.92);
-  border: 1px solid rgba(255,255,255,.12);
-  box-shadow: 0 15px 45px rgba(0,0,0,.4);
-}
-
-.profile {
-  width: 145px;
-  height: 145px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 4px solid #36a9ed;
-  box-shadow: 0 0 25px #168bd8;
-}
-
-h1 {
-  font-size: 30px;
-  margin: 18px 0 8px;
-  letter-spacing: 1px;
-}
-
-.subtitle {
-  color: #b9dfff;
-  margin-bottom: 28px;
-  font-size: 14px;
-}
-
-.btn {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  min-height: 62px;
-  margin: 18px 0;
-  padding: 13px 17px;
-  border-radius: 15px;
-  color: white;
-  text-decoration: none;
-  font-size: 15px;
-  font-weight: bold;
-  letter-spacing: .5px;
-  box-shadow: 0 7px 20px rgba(0,0,0,.3);
-  animation: float 2.4s ease-in-out infinite,
-             glow 2s ease-in-out infinite alternate;
-  transition: transform .2s;
-}
-
-.btn:active { transform: scale(.94); }
-
-.telegram {
-  background: linear-gradient(135deg,#36bafa,#0878c9);
-}
-
-.whatsapp {
-  background: linear-gradient(135deg,#25d366,#078b48);
-  animation-delay: .3s;
-}
-
-.btn svg {
-  width: 27px;
-  height: 27px;
-  flex-shrink: 0;
-}
-
-.btn span {
-  flex: 1;
+  min-height: 100vh;
+  margin: auto;
+  padding: 28px 20px;
   text-align: center;
 }
 
-@keyframes float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
-}
+/* FIRST SCREEN */
 
-@keyframes glow {
-  from { box-shadow: 0 5px 15px rgba(0,150,255,.25); }
-  to { box-shadow: 0 5px 25px rgba(0,180,255,.65); }
-}
-
-.note {
-  margin-top: 28px;
-  padding: 16px;
-  border-radius: 13px;
-  background: rgba(255,255,255,.07);
-  border: 1px solid rgba(255,255,255,.12);
-  color: #dceaff;
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-footer {
-  margin-top: 22px;
-  font-size: 12px;
-  color: #8ca5c5;
-}
-
-/* Browser Selection Screen */
 #browserScreen {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  background:
-    radial-gradient(circle at top,#263d70,transparent 55%),
-    linear-gradient(145deg,#080d20,#101b38);
   display: none;
-  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
   align-items: center;
-  padding: 25px;
+  justify-content: center;
+  padding: 25px 20px;
 }
 
 .browser-card {
   width: 100%;
-  max-width: 380px;
-  text-align: center;
-  padding: 28px 22px;
-  border-radius: 22px;
-  background: rgba(12,23,48,.96);
+  max-width: 400px;
+  padding: 35px 22px;
   border: 1px solid rgba(255,255,255,.15);
-  box-shadow: 0 15px 45px rgba(0,0,0,.4);
+  border-radius: 24px;
+  background: rgba(255,255,255,.07);
+  box-shadow: 0 12px 40px rgba(0,0,0,.35);
+  text-align: center;
 }
 
-.browser-btn {
-  display: block;
+.browser-card h1 {
+  margin: 0 0 10px;
+  font-size: 32px;
+  color: #fff;
+  text-shadow: 0 0 15px #765bff;
+}
+
+.browser-card p {
+  color: #d5d1ee;
+  font-size: 15px;
+  margin: 10px 0 25px;
+}
+
+.entry-btn {
   width: 100%;
-  padding: 19px;
-  margin: 17px 0;
+  min-height: 66px;
   border: 0;
-  border-radius: 14px;
+  border-radius: 15px;
+  margin: 12px 0;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   color: white;
-  font-size: 16px;
+  font-size: 19px;
   font-weight: bold;
+  letter-spacing: .5px;
   cursor: pointer;
-  animation: float 2.4s ease-in-out infinite;
+  animation: dance 1.8s ease-in-out infinite;
+  transition: transform .2s, box-shadow .2s;
 }
 
-.chrome-btn {
-  background: linear-gradient(135deg,#4285f4,#1765bd);
+.entry-btn:active {
+  transform: scale(.96);
 }
 
-.safari-btn {
-  background: linear-gradient(135deg,#36bafa,#0878c9);
+.entry-join {
+  background: linear-gradient(110deg, #087de1, #1761d4);
+  box-shadow: 0 0 18px rgba(0,132,255,.5);
+}
+
+.entry-chat {
+  background: linear-gradient(110deg, #08a957, #00c878);
+  box-shadow: 0 0 18px rgba(0,220,120,.35);
   animation-delay: .3s;
+}
+
+.telegram-icon {
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+}
+
+.chat-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+@keyframes dance {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
 }
 
 .help {
   display: none;
-  padding: 15px;
-  margin-top: 15px;
-  border-radius: 12px;
-  background: rgba(255,255,255,.08);
-  color: #dceaff;
-  font-size: 13px;
-  line-height: 1.8;
+  margin-top: 22px;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.10);
+  color: white;
+  line-height: 1.7;
+  font-size: 14px;
+  text-align: left;
+}
+
+.help strong {
+  color: #7cffb1;
 }
 
 .small-text {
-  color: #b9cce5;
-  font-size: 12px;
+  font-size: 12px !important;
+  color: #aaa5c5 !important;
+  margin-top: 20px !important;
+}
+
+/* MAIN PUNJABI KING WEBSITE */
+
+#mainWebsite {
+  display: none;
+}
+
+.profile-img {
+  width: 145px;
+  height: 145px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #8b68ff;
+  box-shadow: 0 0 25px rgba(139,104,255,.6);
+  margin: 15px auto 20px;
+}
+
+.main-title {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 8px 0;
+  color: #fff;
+  text-shadow: 0 0 15px #785bff;
+}
+
+.subtitle {
+  color: #c9c3e8;
+  font-size: 16px;
+  margin: 10px 0 30px;
+}
+
+.main-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  padding: 14px 12px;
+  margin: 16px 0;
+  border-radius: 14px;
+  color: white;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: .3px;
+  animation: dance 2s ease-in-out infinite;
+  transition: transform .2s;
+}
+
+.main-btn:active {
+  transform: scale(.96);
+}
+
+.join-btn {
+  background: linear-gradient(110deg, #087de1, #1761d4);
+  box-shadow: 0 0 18px rgba(0,132,255,.4);
+}
+
+.message-btn {
+  background: linear-gradient(110deg, #176bdc, #5145d8);
+  box-shadow: 0 0 18px rgba(70,100,255,.35);
+  animation-delay: .25s;
+}
+
+.chat-btn {
+  background: linear-gradient(110deg, #08a957, #00c878);
+  box-shadow: 0 0 18px rgba(0,220,120,.35);
+  animation-delay: .5s;
+}
+
+.button-icon {
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+}
+
+.note {
+  margin-top: 30px;
+  padding: 17px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 14px;
+  background: rgba(255,255,255,.07);
+  color: #ddd8f4;
+  font-size: 14px;
   line-height: 1.7;
+}
+
+footer {
+  margin-top: 35px;
+  color: #8983a8;
+  font-size: 12px;
 }
 </style>
 </head>
 
 <body>
 
-<!-- ONLY TWO BROWSER BUTTONS -->
+<!-- INSTAGRAM BROWSER SCREEN -->
+
 <div id="browserScreen">
   <div class="browser-card">
 
     <h1>Punjabi King</h1>
-    <p>Choose Your Browser</p>
+    <p>Welcome to Punjabi King</p>
 
-    <button class="browser-btn chrome-btn"
-      id="chromeButton"
-      onclick="openChrome()">
-      🌐 OPEN IN CHROME
+    <button class="entry-btn entry-join" onclick="openExternalBrowser()">
+
+      <svg class="telegram-icon" viewBox="0 0 24 24" fill="white">
+        <path d="M21.8 3.2 18.6 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.6l-5-1.6c-1.1-.3-1.1-1.1.2-1.6L20.5 2c1-.4 1.8.2 1.3 1.2z"/>
+      </svg>
+
+      JOIN NOW
+
+      <svg class="telegram-icon" viewBox="0 0 24 24" fill="white">
+        <path d="M21.8 3.2 18.6 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.6l-5-1.6c-1.1-.3-1.1-1.1.2-1.6L20.5 2c1-.4 1.8.2 1.3 1.2z"/>
+      </svg>
+
     </button>
 
-    <button class="browser-btn safari-btn"
-      id="safariButton"
-      onclick="showSafariHelp()">
-      🧭 OPEN IN SAFARI
+    <button class="entry-btn entry-chat" onclick="openExternalBrowser()">
+
+      <svg class="chat-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
+      </svg>
+
+      CHAT NOW
+
+      <svg class="chat-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
+      </svg>
+
     </button>
 
-    <div class="help" id="safariHelp">
-      <b>Open in Safari</b><br>
-      1. Instagram के ऊपर तीन डॉट (⋯) दबाएँ।<br>
-      2. Open in Browser चुनें।<br>
-      3. आपका पेज Safari में खुलेगा।
+    <div class="help" id="browserHelp">
+      <strong>पेज खोलने के लिए:</strong>
+      <br><br>
+      1. Instagram के ऊपर तीन डॉट (⋯) दबाएँ।
+      <br>
+      2. <strong>Open in Browser</strong> चुनें।
+      <br>
+      3. आपका पेज Safari या उपलब्ध बाहरी ब्राउज़र में खुल जाएगा।
     </div>
 
     <p class="small-text">
-      Choose your browser to continue.
+      Continue to Punjabi King
     </p>
 
   </div>
 </div>
 
-<!-- MAIN WEBSITE -->
-<div class="container" id="mainWebsite">
 
-  <img src="gurpreet.jpg" class="profile" alt="Punjabi King">
+<!-- ORIGINAL MAIN WEBSITE -->
 
-  <h1>Punjabi King</h1>
-  <div class="subtitle">Welcome to Punjabi King</div>
+<div id="mainWebsite">
+  <div class="page">
 
-  <a class="btn telegram"
-     href="https://t.me/+h5ccl2T_nFcyMzll"
-     target="_blank" rel="noopener">
+    <img src="gurpreet.jpg" class="profile-img" alt="Punjabi King">
 
-    <svg viewBox="0 0 24 24" fill="white">
-      <path d="M22 2 2 9.5l7.2 2.6L12 21l4-5 4.5 3L22 2zM9.8 12.5 19 5l-7.3 9.2-.5 3.1-1.4-4.8z"/>
-    </svg>
+    <div class="main-title">Punjabi King</div>
 
-    <span>JOIN CHANNEL VIP</span>
+    <div class="subtitle">
+      Welcome to Punjabi King
+    </div>
 
-    <svg viewBox="0 0 24 24" fill="white">
-      <path d="M22 2 2 9.5l7.2 2.6L12 21l4-5 4.5 3L22 2zM9.8 12.5 19 5l-7.3 9.2-.5 3.1-1.4-4.8z"/>
-    </svg>
-  </a>
+    <!-- TELEGRAM CHANNEL -->
 
-  <a class="btn telegram"
-     href="https://t.me/pb777jas"
-     target="_blank" rel="noopener">
+    <a class="main-btn join-btn"
+       href="https://t.me/+h5ccl2T_nFcyMzll"
+       target="_blank"
+       rel="noopener">
 
-    <svg viewBox="0 0 24 24" fill="white">
-      <path d="M22 2 2 9.5l7.2 2.6L12 21l4-5 4.5 3L22 2zM9.8 12.5 19 5l-7.3 9.2-.5 3.1-1.4-4.8z"/>
-    </svg>
+      <svg class="button-icon" viewBox="0 0 24 24" fill="white">
+        <path d="M21.8 3.2 18.6 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.6l-5-1.6c-1.1-.3-1.1-1.1.2-1.6L20.5 2c1-.4 1.8.2 1.3 1.2z"/>
+      </svg>
 
-    <span>SEND MESSAGE NOW</span>
+      JOIN CHANNEL VIP
 
-    <svg viewBox="0 0 24 24" fill="white">
-      <path d="M22 2 2 9.5l7.2 2.6L12 21l4-5 4.5 3L22 2zM9.8 12.5 19 5l-7.3 9.2-.5 3.1-1.4-4.8z"/>
-    </svg>
-  </a>
+      <svg class="button-icon" viewBox="0 0 24 24" fill="white">
+        <path d="M21.8 3.2 18.6 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.6l-5-1.6c-1.1-.3-1.1-1.1.2-1.6L20.5 2c1-.4 1.8.2 1.3 1.2z"/>
+      </svg>
 
-  <a class="btn whatsapp"
-     href="https://wa.me/12342168832"
-     target="_blank" rel="noopener">
+    </a>
 
-    <svg viewBox="0 0 24 24" fill="none"
-         stroke="white" stroke-width="2"
-         stroke-linecap="round" stroke-linejoin="round">
-      <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5
-      8.4 8.4 0 0 1-4-.9L3 21l1.9-5.5
-      a8.4 8.4 0 0 1-.9-4
-      A8.5 8.5 0 0 1 12.5 3H13
-      a8.5 8.5 0 0 1 8 8.5z"/>
-    </svg>
 
-    <span>CHAT WITH ME</span>
+    <!-- TELEGRAM MESSAGE -->
 
-    <svg viewBox="0 0 24 24" fill="none"
-         stroke="white" stroke-width="2"
-         stroke-linecap="round" stroke-linejoin="round">
-      <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5
-      8.4 8.4 0 0 1-4-.9L3 21l1.9-5.5
-      a8.4 8.4 0 0 1-.9-4
-      A8.5 8.5 0 0 1 12.5 3H13
-      a8.5 8.5 0 0 1 8 8.5z"/>
-    </svg>
-  </a>
+    <a class="main-btn message-btn"
+       href="https://t.me/pb777jas"
+       target="_blank"
+       rel="noopener">
 
-  <div class="note">
-    📝 <b>Important Note</b><br>
-    किसी भी जानकारी के लिए Telegram Ya Green Button se संपर्क करें।
-    
+      <svg class="button-icon" viewBox="0 0 24 24" fill="white">
+        <path d="M21.8 3.2 18.6 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.6l-5-1.6c-1.1-.3-1.1-1.1.2-1.6L20.5 2c1-.4 1.8.2 1.3 1.2z"/>
+      </svg>
+
+      SEND MESSAGE NOW
+
+      <svg class="button-icon" viewBox="0 0 24 24" fill="white">
+        <path d="M21.8 3.2 18.6 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.6l-5-1.6c-1.1-.3-1.1-1.1.2-1.6L20.5 2c1-.4 1.8.2 1.3 1.2z"/>
+      </svg>
+
+    </a>
+
+
+    <!-- WHATSAPP -->
+
+    <a class="main-btn chat-btn"
+       href="https://wa.me/12342168832"
+       target="_blank"
+       rel="noopener">
+
+      <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
+      </svg>
+
+      CHAT WITH ME
+
+      <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
+      </svg>
+
+    </a>
+
+
+    <div class="note">
+      किसी भी जानकारी के लिए Telegram या Green Button से संपर्क करें।
+    </div>
+
+    <footer>
+      © Since 2019 Punjabi King
+    </footer>
+
   </div>
-
-  <footer>© Since 2019 Punjabi King</footer>
-
 </div>
+
 
 <script>
 const ua = navigator.userAgent || "";
+
 const isInstagram = /Instagram/i.test(ua);
 const isAndroid = /Android/i.test(ua);
 const isIOS = /iPhone|iPad|iPod/i.test(ua);
 
 const browserScreen = document.getElementById("browserScreen");
 const mainWebsite = document.getElementById("mainWebsite");
+const browserHelp = document.getElementById("browserHelp");
 
 if (isInstagram) {
   browserScreen.style.display = "flex";
   mainWebsite.style.display = "none";
+} else {
+  browserScreen.style.display = "none";
+  mainWebsite.style.display = "block";
+}
+
+function openExternalBrowser() {
+
+  const currentUrl = window.location.href;
 
   if (isAndroid) {
-    document.getElementById("safariButton").style.display = "none";
-  } else if (isIOS) {
-    document.getElementById("chromeButton").style.display = "none";
+
+    const cleanUrl = currentUrl.replace(/^https?:\/\//, "");
+
+    window.location.href =
+      "intent://" + cleanUrl +
+      "#Intent;scheme=https;package=com.android.chrome;end";
+
+    return;
   }
-}
 
-function openChrome() {
-  if (!isAndroid) return;
+  if (isIOS) {
 
-  const url = window.location.href;
-  const cleanUrl = url.replace(/^https?:\/\//, "");
+    const cleanUrl = currentUrl.replace(/^https:\/\//, "");
 
-  window.location.href =
-    "intent://" + cleanUrl +
-    "#Intent;scheme=https;package=com.android.chrome;end";
-}
+    // Try opening Chrome on iPhone/iPad.
+    window.location.href = "googlechromes://" + cleanUrl;
 
-function showSafariHelp() {
-  document.getElementById("safariHelp").style.display = "block";
+    // If Chrome does not open, show Safari instructions.
+    setTimeout(function() {
+      browserHelp.style.display = "block";
+    }, 1200);
+
+    return;
+  }
+
+  browserHelp.style.display = "block";
 }
 </script>
 
